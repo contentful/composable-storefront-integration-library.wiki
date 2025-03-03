@@ -415,119 +415,145 @@ after the integration code is copied and installed in the next chapter.
 ## Contentful and Composable Storefront Integration code
 In the repository we provided you will find the Composable Storefront Angular code that will be used to connect the
 Composable Storefront + Commerce Cloud to our Contentful instance.
+
 The code that we provided should have the following structure:
 
+```
+ 1  contentful/
+ 2  ├─ cms/
+ 3  │ ├─ adapters/
+ 4  │ │ ├─ converters/
+ 5  │ │ │ ├─ contentful-cms-component-normalizer.ts
+ 6  │ │ │ ├─ contentful-cms-page-normalizer.ts
+ 7  │ │ │ ├─ contentful-cms-normalizers.ts
+ 8  │ │ ├─ contentful-cms-page.adapter.ts
+ 9  │ │ ├─ contentful-cms-component.adapter.ts
+10  │ ├─ contentful-cms.module.ts
+11  ├─ core/
+12  │ ├─ decorators/
+13  │ │ ├─ contentful-component-decorator.ts
+14  │ │ ├─ contentful-slot-decorator.ts
+15  │ │ ├─ index.ts
+16  │ ├─ services/
+17  │ │ ├─ contentful-angular.service.ts
+18  │ │ ├─ contentful-live-preview.service.ts
+19  │ │ ├─ contentful.service.ts
+20  │ ├─ content-types.ts
+21  │ ├─ contentful-core.module.ts
+22  │ ├─ public_api.ts
+23  │ ├─ type-guards.ts
+24  ├─ root/
+25  │ ├─ config/
+26  │ │ ├─ contentful-config.ts
+27  │ │ ├─ default-contentful-config.ts
+28  │ ├─ contentful-root.module.ts
+29  │ ├─ feature-name.ts
+30  │ ├─ index.ts
+31  │ ├─ public_api.ts
+32  ├─ contentful.module.ts
+33  spartacus/
+34  ├─ features/
+35  │ ├─ contentful/
+36  │ │ │ ├─ contentful-cms-feature.module.ts
+```
+
 In order to integrate Composable Storefront and Contentful you will need to:
+
 1. Install the contentful libraries within your Composable Storefront Angular app
-npm install contentful @contentful/live-preview
-2. Copy the contentful folder from the provided codebase to the src/app folder within your Composable Storefront
+`npm install contentful @contentful/live-preview`
+
+2. Copy the `contentful` folder from the provided codebase to the `src/app` folder within your Composable Storefront
 Angular app
-3. Copy the spartacus/features/contentful/contentful-cms-feature.module.ts module file to the
-src/app/spartacus/features/contentful/ folder within your Composable Storefront Angular app
 
-4. Add the ContentfulCMSFeatureModule to the imports array of the src/app/spartacus/features/spartacus-
-features.module.ts :
+3. Copy the `spartacus/features/contentful/contentful-cms-feature.module.ts` module file to the
+`src/app/spartacus/features/contentful/` folder within your Composable Storefront Angular app
 
-1 contentful/
-2 ├─ cms/
-3 │ ├─ adapters/
-4 │ │ ├─ converters/
-5 │ │ │ ├─ contentful-cms-component-normalizer.ts
-6 │ │ │ ├─ contentful-cms-page-normalizer.ts
-7 │ │ │ ├─ contentful-cms-normalizers.ts
-8 │ │ ├─ contentful-cms-page.adapter.ts
-9 │ │ ├─ contentful-cms-component.adapter.ts
-10 │ ├─ contentful-cms.module.ts
-11 ├─ core/
-12 │ ├─ decorators/
-13 │ │ ├─ contentful-component-decorator.ts
-14 │ │ ├─ contentful-slot-decorator.ts
-15 │ │ ├─ index.ts
-16 │ ├─ services/
-17 │ │ ├─ contentful-angular.service.ts
-18 │ │ ├─ contentful-live-preview.service.ts
-19 │ │ ├─ contentful.service.ts
-20 │ ├─ content-types.ts
-21 │ ├─ contentful-core.module.ts
-22 │ ├─ public_api.ts
-23 │ ├─ type-guards.ts
-24 ├─ root/
-25 │ ├─ config/
-26 │ │ ├─ contentful-config.ts
-27 │ │ ├─ default-contentful-config.ts
-28 │ ├─ contentful-root.module.ts
-29 │ ├─ feature-name.ts
-30 │ ├─ index.ts
-31 │ ├─ public_api.ts
-32 ├─ contentful.module.ts
-33 spartacus/
-34 ├─ features/
-35 │ ├─ contentful/
-36 │ │ │ ├─ contentful-cms-feature.module.ts
-
-1 import { NgModule } from '@angular/core';
-2 // ... other imports
-3 import { ContentfulCMSFeatureModule } from './features/contentful/contentful-cms-feature.module';
-
+4. Add the `ContentfulCMSFeatureModule` to the imports array of the `src/app/spartacus/features/spartacus-`
+`features.module.ts`:\
+    ```
+     1  import { NgModule } from '@angular/core';
+     2  // ... other imports
+     3  import { ContentfulCMSFeatureModule } from './features/contentful/contentful-cms-feature.module';
+     4
+     5  @NgModule({
+     6  declarations: [],
+     7  imports: [
+     8  AuthModule.forRoot(),
+     9  // .. other imports
+    10  ProductVariantsFeatureModule,
+    11  ProductImageZoomFeatureModule,
+    12  ContentfulCMSFeatureModule,
+    13  ],
+    14  providers: [provideFeatureToggles({
+    15  "showDeliveryOptionsTranslation": true,
+    16  //... other feature toggles
+    17  })]
+    18  })
+    19  export class SpartacusFeaturesModule { }
+    20
+    ```
 5. Provide the correct configuration in the
-src/app/contentful/root/config/default-contentful-config.ts file
-Note: You should’ve created accessToken and previewToken (Content Delivery and Content Preview) during the
-Contentful setup, as described in
-https://teamnetconomy.atlassian.net/wiki/spaces/CFIEXT/pages/1334050867/Getting+started+-
-+Demo+setup#Setting-up-the-Contentful-Access-Tokens
+`src/app/contentful/root/config/default-contentful-config.ts` file\
+**Note**: _You should’ve created accessToken and previewToken (Content Delivery and Content Preview) during the Contentful setup, as described in [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code)_
+
 6. Run the app using
-npm start
+`npm start`
+
 7. Verify that you still see the Powertools Homepage at:
-https://localhost:4200/powertools-spa/en/USD/
+`https://localhost:4200/powertools-spa/en/USD/`
+
 8. Only the homepage and faq/help page should be accessible with this demo, other pages and shop functionality should
 follow soon as the demo gets expanded
-Verifying Demo Setup outcome
+
+### Verifying Demo Setup outcome
 In this section we will go through a couple of basic usecases to confirm that the demo setup has been completed
 successfully.
-Updating Content Model
+
+#### Updating Content Model
 We will be updating the footer paragraph that contains copyright information by updating the year:
 
+**IMAGE TO BE ADDED**
+
 Navigate to your Contentful space, browse the content and find the Notice Text Paragraph component.
-4
-5 @NgModule({
-6 declarations: [],
-7 imports: [
-8 AuthModule.forRoot(),
-9 // .. other imports
-10 ProductVariantsFeatureModule,
-11 ProductImageZoomFeatureModule,
-12 ContentfulCMSFeatureModule,
-13 ],
-14 providers: [provideFeatureToggles({
-15 "showDeliveryOptionsTranslation": true,
-16 //... other feature toggles
-17 })]
-18 })
-19 export class SpartacusFeaturesModule { }
-20
+
+**IMAGE TO BE ADDED**
 
 Edit the component’s Content field, change the year from 2024 to 2025 and hit Publish changes.
 
+**IMAGE TO BE ADDED**
+
 Return to the store page and hit refresh and the new copyright text should be there.
 
-Using Live Preview
+**IMAGE TO BE ADDED**
+
+#### Using Live Preview
 
 Navigate to your Contentful space, browse the content and find the Homepage CMSPage.
+
+**IMAGE TO BE ADDED**
 
 Open the page and click on the Live preview button. A new overlay structure will appear with the page data on the left
 and the preview window on the right.
 
+**IMAGE TO BE ADDED**
+
 Click on the green i on the top right corner of the page and confirm that:
-Inspector Mode is on - this means that all of the components on the page will have an outline around them and you
+* Inspector Mode is on - this means that all of the components on the page will have an outline around them and you
 can click on the corresponding Edit button to quickly jump to the properties of that particular component
-Live Updated is on - this means that the changes will be visible as soon as you make them on the component
+* Live Updated is on - this means that the changes will be visible as soon as you make them on the component
+
+**IMAGE TO BE ADDED**
 
 Hover one of the product carousels and click the Edit button that shows above them, the component properties will be
 shown on the left side of the Live Preview window. This is the Inspector Mode feature of the Live Preview.
+
+**IMAGE TO BE ADDED**
 
 In the products field, rearrange the positions of the produtcts, swap the first and the second products by dragging one in
 front of the other and observe the instant change that occurs on the preview page. This is the Live updates functionality
 of the Live Preview.
 
+**IMAGE TO BE ADDED**
+
 If you wish, you can click Publish and publish the changes that you’ve created so that they are visible when visiting the
-page directly at https://localhost:4200/powertools-spa/en/USD/
+page directly at `https://localhost:4200/powertools-spa/en/USD/`
