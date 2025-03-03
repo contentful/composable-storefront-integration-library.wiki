@@ -91,9 +91,9 @@ Installing a Composable Storefront Angular application should be done by followi
 After installing the libraries and running the application you should be greeted with the ability to access two SAP B2C
 stores: `electronics-spa` and `apparel-uk-spa`.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 11 56 53 AM](https://github.com/user-attachments/assets/aef663de-9775-46c8-8e48-24df3fbb71e5)
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 11 57 20 AM](https://github.com/user-attachments/assets/fa9279e7-fb71-46e2-98a2-1fde818a01f8)
 
 In order to gain access to the Powertools SPA store, that we will be using for the integration demo, you have to edit the
 `src/app/spartacus/spartacus-configuration.module.ts` file and change the existing context configuration:
@@ -123,7 +123,7 @@ provideConfig(<SiteContextConfig>{
 
 And after the application reload, you will be able to access the Powertools SPA store.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 00 28 PM](https://github.com/user-attachments/assets/9463b0c6-9fff-4f2f-8a68-92cd6cca3fb4)
 
 Additionally, you should edit package.json file’s start script to make sure that the app starts in ssl mode:
 
@@ -166,7 +166,7 @@ For additional info we recommend the official docs:
 
 [https://www.contentful.com/help/getting-started/contentful-101/](https://www.contentful.com/help/getting-started/contentful-101/)
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 01 10 PM](https://github.com/user-attachments/assets/33c4a3b4-dae8-4470-a987-90b0be3d36a8)
 
 In order to set up Contentful for use with this demo, you will have to set up a couple of access tokens, import content
 model and content that we have prepared, install a couple of [Contentful Marketplace Apps](https://www.contentful.com/help/apps/), set up the localization options and the content preview platform for the Live Preview.
@@ -289,24 +289,24 @@ You should expect the following output:
 ```
 After refreshing your Contentful page, you should see the imported Content Model and Content:
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 01 54 PM](https://github.com/user-attachments/assets/51b458b5-d76b-4d36-b8aa-9580354bd953)
 
 ### Marketplace App - Contentful Connector for SAP Commerce Cloud
 In order to choose the products that we want displayed in the carousel component on the homepage, we need an official
 SAP Commerce Cloud connector which will make it easier to browse and select the products from our Commerce Cloud
 2211 instance.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 02 21 PM](https://github.com/user-attachments/assets/772f6874-f386-456a-84b0-7fdc03122c1b)
 
 Without installing the app, in the Best Selling Products carousel component, you should be seeing something similar to
 this:
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 02 51 PM](https://github.com/user-attachments/assets/ef5c2b3e-3ee1-4c51-b8b8-2f31d473151f)
 
 On your Contentful web page go to the **Apps > Marketplace**, then find and install the Contentful Connector for SAP
 Commerce Cloud app.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 03 23 PM](https://github.com/user-attachments/assets/bc1db540-a46d-4fb5-b011-728bc0533b46)
 
 In order to install, you will have to:
 * Provide API endpoint
@@ -319,12 +319,12 @@ In order to install, you will have to:
 
 After installing the app, you should be able to add new products to the Product Carousel component.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 04 00 PM](https://github.com/user-attachments/assets/697402f9-dd9b-4a54-b7b8-d36efa250ce7)
 
 You should be seeing Select Products button and after clicking it, you should see all the products for the selected store
 available for selection.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 04 26 PM](https://github.com/user-attachments/assets/1628f6d0-c3e7-4e31-a106-21e4ef2db983)
 
 **Note**: _The app is using the URLs to find the data in the Commerce Cloud instance. We have provided data that relies on_
 _the local installation of Cloud Commerce but if you’re providing a CCV2 instance data, or it runs on a different port in your_
@@ -338,7 +338,7 @@ Another marketplace app that will be useful to us is Flex Fields.
 This app will enable us to conditionally show what page sections are available during page creation. You can read more
 about this in the Content Architecture documentation.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 04 54 PM](https://github.com/user-attachments/assets/a1649bc3-9db2-49f1-b60b-a5bc49d0b164)
 
 Before the installation (and, more importantly, configuration) of the Flex Fields, when you are creating or viewing a
 `CMSPage` entry, you will have all page sections available regardless of the template the page is based upon. This can get
@@ -348,7 +348,7 @@ rules in order to show only the needed page sections.
 **Note**: _During the installation of the FlexFields app you might have to add a random rule in order for the app to let you_
 _proceed with the installation, you can delete the rule as soon as the installation is confirmed._
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 06 16 PM](https://github.com/user-attachments/assets/4214073b-7183-4cc9-952e-c477db99fd65)
 
 In order to import the prepared rules for FlexFields, you should execute the script that we have provided with the Demo
 Sample Data, in the folder `flexfields-demo-data-import`.
