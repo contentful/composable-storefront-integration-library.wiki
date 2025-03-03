@@ -1,0 +1,454 @@
+# Getting started - Demo setup
+The goal of this section is to show you how to set up your environment and copy the integration code in order to try out
+the Contentful and Composable Storefront Powertools Store demo. Each step will:
+
+* Describe the required actions
+* Provide links to the official documentation from Contentful or SAP
+* Show an example of the expected output so you can verify that the step is completed.
+
+The assumption is that you will be starting with none of the required tools and applications set up, however, if you
+already have an SAP Commerce or a Contentful instance set up, feel free to skip some steps as long as you can verify
+that what you have matches the expected output for that particular section.
+
+**Table of contents:**
+SAP Commerce Cloud Setup
+Installing a local copy of Commerce Cloud 2211
+Using an existing instance of Commerce Cloud 2211 in CCV2
+Setting up additional HTTP response headers in order to use Live Preview
+Verifying the installation of SAP Commerce Cloud 2211
+SAP Composable Storefront Setup
+Using the example code provided in the repository
+Contentful Setup
+Setting up the Contentful Access Tokens
+Integration Demo Data Import
+Marketplace App - Contentful Connector for SAP Commerce Cloud
+Marketplace App - Flex Fields
+Check content localization
+Content preview platform for the Live Preview
+Contentful and Composable Storefront Integration code
+Verifying Demo Setup outcome
+Updating Content Model
+Using Live Preview
+
+Before we begin the specifics of the integration between Contentful and Composable storefront, we would like to get to a
+state where we have both of those products installed, configured and working independently.
+
+## SAP Commerce Cloud Setup
+Since we will be using SAP Composable Storefront and one of the SAP’s default storefronts for product information
+(Powertools Store), we need to have an SAP Commerce setup and initialize it with proper data.
+
+We can do this in two ways:
+
+1. Download and install a local copy of SAP Commerce Cloud 2211
+2. Use an existing instance of SAP Commerce Cloud 2211 deployed on Commerce Cloud V2
+
+### Installing a local copy of Commerce Cloud 2211
+In order to correctly install Commerce Cloud 2211 on your local machine and initialize it with the Powertools Store data,
+please follow the official documentation found here:
+
+[Installing SAP Commerce Cloud 2211 for use with Composable Storefront](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/6a04941777e242508bdd1dc395a15553.html)
+
+### Using an existing instance of Commerce Cloud 2211 in CCV2
+If you already have an instance of SAP Commerce Cloud deployed in SAP CCV2 cloud solution, you will have to set up
+additional HTTP response headers in order to let Contentful host the store website in an iframe when using the Live
+Preview functionality.
+
+**Setting up additional HTTP response headers in order to use Live Preview**
+You can find the required headers in the official Contentful Live Preview setup guide:
+[Contentful - Live Preview Setup](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/#:~:text=preview%20SDK.-,Setup,-To%20set%20up)
+Refer to the official SAP documentation on how to add HTTP Response header sets:
+SAP Commerce Cloud in the Public Cloud - Creating an HTTP Response Header Set
+At the time of writing, headers that need to be set up under Security > HTTP Response Header Sets in order for Live
+Preview to work are the following:
+Header Name: Content-Security-Policy
+Header Value: frame-ancestors 'self' https://app.contentful.com
+Apply Condition: ALWAYS
+Apply Action: SET
+and:
+Header Name: X-Frame-Options
+Header Value:
+Apply Condition: ALWAYS
+Apply Action: UNSET
+After you create a set containing these headers, you will have to assign the newly created set to the JS Storefront
+endpoint, please follow the official SAP documentation in order to achieve this:
+SAP Commerce Cloud in the Public Cloud - Assigning an HTTP Response Header Set to an Endpoint
+Verifying the installation of SAP Commerce Cloud 2211
+After you install your SAP Commerce Cloud 2211 instance, make sure to have access to the following resources:
+1. SAP Commerce Backoffice
+a. For local instances, you can access the Backoffice at https://localhost:9002/backoffice/
+b. For CCV2 instances, you can find the Backoffice endpoint at Environments > [environment] > Public
+Endpoints > Backoffice
+
+2. powertools-spa website within the WCMS > Website section of the Backoffice:
+
+SAP Composable Storefront Setup
+Note: For the purposes of this demo, we are using the Powertools SPA store which is a B2B store and in order to enable
+additional functionality such as adding products to cart and creating orders, additional configuration is needed, but for
+now the scope is narrowed down to a homepage and faq page experience and in order to keep the flow simple we will
+keep the default configuration from the SAP Composable Storefront installation documentation. Later, expanded versions
+of this guide will tackle the rest of the functionalities of this B2B store.
+Installing a Composable Storefront Angular application should be done by following the official SAP documentation:
+Building the Composable Storefront From Libraries
+After installing the libraries and running the application you should be greeted with the ability to access two SAP B2C
+stores: electronics-spa and apparel-uk-spa .
+
+In order to gain access to the Powertools SPA store, that we will be using for the integration demo, you have to edit the
+src/app/spartacus/spartacus-configuration.module.ts file and change the existing context configuration:
+
+to the following:
+
+And after the application reload, you will be able to access the Powertools SPA store.
+
+Additionally, you should edit package.json file’s start script to make sure that the app starts in ssl mode:
+"start": "ng serve --ssl"
+Now, your Powertools SPA store should be available at:
+https://localhost:4200/powertools-spa/en/USD/
+Using the example code provided in the repository
+If you wish to get to the demo functionality as quickly as possible, we have prepared a demo repository with the sample
+code and the integration already in place.
+1. Checkout the code in contentful-spartacus-demo-app folder
+1 provideConfig(<SiteContextConfig>{
+2 context: {
+3 urlParameters: ['baseSite', 'language', 'currency'],
+4 baseSite: ['electronics-spa','apparel-uk-spa'],
+5 currency: ['USD', 'GBP',]},
+6 })
+
+1 provideConfig(<SiteContextConfig>{
+2 context: {
+3 urlParameters: ['baseSite', 'language', 'currency'],
+4 baseSite: ['powertools-spa'],
+5 currency: ['USD', 'EUR'],
+6 language: ['en', 'de'],},
+7 })
+
+2. Place your SAP RBSC key in the .npmrc file
+3. Edit the src/app/contentful/root/config/default-contentful-config.ts and add the required configuration
+a. Space Id
+b. Access Token
+(described in Getting started - Demo setup | Setting up the Contentful Access Tokens )
+c. Preview Token
+(described in Getting started - Demo setup | Setting up the Contentful Access Tokens )
+4. Make sure that src/app/spartacus/spartacus-configuration.module.ts has baseUrl property that points to the API of
+your instance of Commerce Cloud.
+5. Run npm install
+6. Run npm start
+If you’ve gone through the Contentful setup as described in the rest of this guide, the Powertools store that reflects the
+Contentful Content Model and Content should be available at
+https://localhost:4200/powertools-spa/en/USD/
+Contentful Setup
+You will also need a Contentful Space for importing the content data we prepared for this demo. Simply by signing up
+with Contentful you will receive a single Space and access to everything that you need in order to get started.
+For additional info we recommend the official docs:
+https://www.contentful.com/help/getting-started/contentful-101/
+
+In order to set up Contentful for use with this demo, you will have to set up a couple of access tokens, import content
+model and content that we have prepared, install a couple of Contentful Marketplace Apps, set up the localization options
+and the content preview platform for the Live Preview.
+Setting up the Contentful Access Tokens
+In order to successfully import the data that we have prepared and later connect to the Composable Storefront
+application, you will have to create the following tokens as described in the official documentation Authentication :
+Content Management API key. This key will be used during the data import.
+Content Delivery API and Content Preview API tokens. These tokens will be used in the Composable Storefront
+application in order to fetch the content and during the Live Preview to fetch the edited content.
+Integration Demo Data Import
+We have provided a set of data that has been exported from an existing Integration Demo space.
+
+In order to import data:
+1. Set up the Space localization to en
+Default localization for a new Space is usually en-US , but for the data that we are importing we specifically need it to
+be en
+Check the official docs on how to change the localization of the space: Manage locales | Contentful
+2. Extract the provided import files on your local machine and navigate to the
+powertools-demo-data-import folder. The folder should have the following structure:
+
+Configure the import-config.json file by adding your:
+a. Space ID
+b. Environment ID ('master' will be used if left empty)
+c. Content Management API key (as described in
+Getting started - Demo setup | Setting up the Contentful Access Tokens )
+3. Open the powertools-demo-data-import folder in your terminal
+4. Follow the instructions from the Importing and exporting content with the Contentful CLI in order to install
+contentful library and authenticate
+5. Execute the following import command:
+contentful space import --config import-config.json
+You should expect the following output:
+1 powertools-demo-data-import/
+2 ├─ import-data/
+3 │ ├─ images.ctfassets.net/
+4 │ │ ├─ .../
+5 │ │ ├─ .../
+6 │ │ ├─ .../
+7 │ ├─ import-data.json
+8 ├─ import-config.json
+9 ├─ README.md
+
+1 ┌──────────────────────────────────────────────────┐
+2 │ The following entities are going to be imported: │
+3 ├────────────────────────────────┬─────────────────┤
+4 │ Content Types │ 16 │
+5 ├────────────────────────────────┼─────────────────┤
+6 │ Tags │ 2 │
+7 ├────────────────────────────────┼─────────────────┤
+8 │ Editor Interfaces │ 16 │
+9 ├────────────────────────────────┼─────────────────┤
+10 │ Entries │ 99 │
+11 ├────────────────────────────────┼─────────────────┤
+12 │ Assets │ 41 │
+13 ├────────────────────────────────┼─────────────────┤
+14 │ Locales │ 2 │
+15 ├────────────────────────────────┼─────────────────┤
+16 │ Webhooks │ 0 │
+17 └────────────────────────────────┴─────────────────┘
+18 ✔ Validating content-file
+19 ✔ Initialize client (1s)
+20 ✔ Checking if destination space already has any content and retrieving it (2s)
+21 ✔ Apply transformations to source data (1s)
+22 ✔ Push content to destination space
+23 ✔ Connecting to space (1s)
+24 ✔ Importing Locales (1s)
+
+After refreshing your Contentful page, you should see the imported Content Model and Content:
+25 ✔ Importing Content Types (3s)
+26 ✔ Publishing Content Types (7s)
+27 ✔ Importing Tags (1s)
+28 ✔ Importing Editor Interfaces (4s)
+29 ↓ Uploading Assets [skipped]
+30 ✔ Importing Assets (160s)
+31 ✔ Publishing Assets (13s)
+32 ✔ Archiving Assets (1s)
+33 ✔ Importing Content Entries (15s)
+34 ✔ Publishing Content Entries (35s)
+35 ✔ Archiving Entries (0s)
+36 ✔ Creating Web Hooks (0s)
+37 Finished importing all data
+38 ┌────────────────────────┐
+39 │ Imported entities │
+40 ├───────────────────┬────┤
+41 │ Locales │ 2 │
+42 ├───────────────────┼────┤
+43 │ Content Types │ 16 │
+44 ├───────────────────┼────┤
+45 │ Tags │ 2 │
+46 ├───────────────────┼────┤
+47 │ Editor Interfaces │ 16 │
+48 ├───────────────────┼────┤
+49 │ Assets │ 41 │
+50 ├───────────────────┼────┤
+51 │ Published Assets │ 41 │
+52 ├───────────────────┼────┤
+53 │ Archived Assets │ 0 │
+54 ├───────────────────┼────┤
+55 │ Entries │ 99 │
+56 ├───────────────────┼────┤
+57 │ Published Entries │ 99 │
+58 ├───────────────────┼────┤
+59 │ Archived Entries │ 0 │
+60 ├───────────────────┼────┤
+61 │ Webhooks │ 0 │
+62 └───────────────────┴────┘
+63 The import took 4 minutes (236s)
+64
+65 The import was successful.
+
+Marketplace App - Contentful Connector for SAP Commerce Cloud
+In order to choose the products that we want displayed in the carousel component on the homepage, we need an official
+SAP Commerce Cloud connector which will make it easier to browse and select the products from our Commerce Cloud
+2211 instance.
+
+Without installing the app, in the Best Selling Products carousel component, you should be seeing something similar to
+this:
+
+On your Contentful web page go to the Apps > Marketplace, then find and install the Contentful Connector for SAP
+Commerce Cloud app.
+
+In order to install, you will have to:
+Provide API endpoint
+For CCV2 Commerce instances, it can be found in the CCV2 panel under
+Environments > [environment] > Public Endpoints > API
+For locally installed Commerce instance, you can use the following value:
+https://localhost:9002
+
+Select the proper fields to connect:
+Product Carousel > Products
+After installing the app, you should be able to add new products to the Product Carousel component.
+
+You should be seeing Select Products button and after clicking it, you should see all the products for the selected store
+available for selection.
+
+Note: The app is using the URLs to find the data in the Commerce Cloud instance. We have provided data that relies on
+the local installation of Cloud Commerce but if you’re providing a CCV2 instance data, or it runs on a different port in your
+local system, the imported url links might not match your environment, thus you would have to reimport the products to
+get the app to show product name and picture in the Contentful UI. The imported links should still work in the component
+itself because the product id data is what is being parsed and that should match the powertools-spa initialization data.
+
+Marketplace App - Flex Fields
+Another marketplace app that will be useful to us is Flex Fields.
+This app will enable us to conditionally show what page sections are available during page creation. You can read more
+about this in the Content Architecture documentation.
+
+Before the installation (and, more importantly, configuration) of the Flex Fields, when you are creating or viewing a
+CMSPage entry, you will have all page sections available regardless of the template the page is based upon. This can get
+quite chaotic in time with more templates and different section naming schemes, this is why we will import FlexFields
+rules in order to show only the needed page sections.
+Note: During the installation of the FlexFields app you might have to add a random rule in order for the app to let you
+proceed with the installation, you can delete the rule as soon as the installation is confirmed.
+
+In order to import the prepared rules for FlexFields, you should execute the script that we have provided with the Demo
+Sample Data, in the folder flexfields-demo-data-import .
+Within the script itself you will have to configure the required properties:
+1. Space ID (SPACEID)
+2. Content Management API Token (CMATOKEN) (as described in
+Getting started - Demo setup | Setting up the Contentful Access Tokens )
+3. App Installaion ID (APPINSTALLATION) should remain as provided, since every Marketplace App provides their own
+unique ID on the app installation info page
+
+After executing the script you will be seeing three rules configured for the FlexFields app.
+
+Note: After import of the FlexFields rules you might have to go into FlexFields Configuration and click Save and reload
+the Contentful web app in order to update the UI components properly and activate the rules.
+After you import the rules, creating a CMSPage with template ContentPage1Template will now hide all the page sections
+that are not used by that specific template.
+
+Check content localization
+Demo data that we have provided has two locales: en for English and de for German language. After the import, you
+should be able to set up localized versions of content, but in order to see these options you will have to check the
+additional locale in the Web UI:
+1. Open the Homepage CMSPage content
+2. On the right side you should be seeing Locales list and the button Edit locales list
+
+Flex Fields App ID available at
+Apps > Installed Apps > FlexFields > About
+
+3. After clicking the button you should be able to add the German language locale to the list
+
+4. You should now see the input fields for all the fields that have a German localization
+
+Content preview platform for the Live Preview
+Once we set up the integration between Composable Storefront and Contentful you will be able to access Live Preview
+functionality directly from the Contentfull app, but you will have to set up the Content Preview settings.
+Follow the official documentation Set up content preview and set up the live preview URL as follows:
+Content types: CMS Page
+Preview URL: https://localhost:4200/powertools-spa/{locale}/USD/{entry.fields.slug}?preview=true
+And then you should be seeing an Open Live Preview button for the platform you’ve created. This will become useful
+after the integration code is copied and installed in the next chapter.
+
+Contentful and Composable Storefront Integration code
+In the repository we provided you will find the Composable Storefront Angular code that will be used to connect the
+Composable Storefront + Commerce Cloud to our Contentful instance.
+The code that we provided should have the following structure:
+
+In order to integrate Composable Storefront and Contentful you will need to:
+1. Install the contentful libraries within your Composable Storefront Angular app
+npm install contentful @contentful/live-preview
+2. Copy the contentful folder from the provided codebase to the src/app folder within your Composable Storefront
+Angular app
+3. Copy the spartacus/features/contentful/contentful-cms-feature.module.ts module file to the
+src/app/spartacus/features/contentful/ folder within your Composable Storefront Angular app
+
+4. Add the ContentfulCMSFeatureModule to the imports array of the src/app/spartacus/features/spartacus-
+features.module.ts :
+
+1 contentful/
+2 ├─ cms/
+3 │ ├─ adapters/
+4 │ │ ├─ converters/
+5 │ │ │ ├─ contentful-cms-component-normalizer.ts
+6 │ │ │ ├─ contentful-cms-page-normalizer.ts
+7 │ │ │ ├─ contentful-cms-normalizers.ts
+8 │ │ ├─ contentful-cms-page.adapter.ts
+9 │ │ ├─ contentful-cms-component.adapter.ts
+10 │ ├─ contentful-cms.module.ts
+11 ├─ core/
+12 │ ├─ decorators/
+13 │ │ ├─ contentful-component-decorator.ts
+14 │ │ ├─ contentful-slot-decorator.ts
+15 │ │ ├─ index.ts
+16 │ ├─ services/
+17 │ │ ├─ contentful-angular.service.ts
+18 │ │ ├─ contentful-live-preview.service.ts
+19 │ │ ├─ contentful.service.ts
+20 │ ├─ content-types.ts
+21 │ ├─ contentful-core.module.ts
+22 │ ├─ public_api.ts
+23 │ ├─ type-guards.ts
+24 ├─ root/
+25 │ ├─ config/
+26 │ │ ├─ contentful-config.ts
+27 │ │ ├─ default-contentful-config.ts
+28 │ ├─ contentful-root.module.ts
+29 │ ├─ feature-name.ts
+30 │ ├─ index.ts
+31 │ ├─ public_api.ts
+32 ├─ contentful.module.ts
+33 spartacus/
+34 ├─ features/
+35 │ ├─ contentful/
+36 │ │ │ ├─ contentful-cms-feature.module.ts
+
+1 import { NgModule } from '@angular/core';
+2 // ... other imports
+3 import { ContentfulCMSFeatureModule } from './features/contentful/contentful-cms-feature.module';
+
+5. Provide the correct configuration in the
+src/app/contentful/root/config/default-contentful-config.ts file
+Note: You should’ve created accessToken and previewToken (Content Delivery and Content Preview) during the
+Contentful setup, as described in
+https://teamnetconomy.atlassian.net/wiki/spaces/CFIEXT/pages/1334050867/Getting+started+-
++Demo+setup#Setting-up-the-Contentful-Access-Tokens
+6. Run the app using
+npm start
+7. Verify that you still see the Powertools Homepage at:
+https://localhost:4200/powertools-spa/en/USD/
+8. Only the homepage and faq/help page should be accessible with this demo, other pages and shop functionality should
+follow soon as the demo gets expanded
+Verifying Demo Setup outcome
+In this section we will go through a couple of basic usecases to confirm that the demo setup has been completed
+successfully.
+Updating Content Model
+We will be updating the footer paragraph that contains copyright information by updating the year:
+
+Navigate to your Contentful space, browse the content and find the Notice Text Paragraph component.
+4
+5 @NgModule({
+6 declarations: [],
+7 imports: [
+8 AuthModule.forRoot(),
+9 // .. other imports
+10 ProductVariantsFeatureModule,
+11 ProductImageZoomFeatureModule,
+12 ContentfulCMSFeatureModule,
+13 ],
+14 providers: [provideFeatureToggles({
+15 "showDeliveryOptionsTranslation": true,
+16 //... other feature toggles
+17 })]
+18 })
+19 export class SpartacusFeaturesModule { }
+20
+
+Edit the component’s Content field, change the year from 2024 to 2025 and hit Publish changes.
+
+Return to the store page and hit refresh and the new copyright text should be there.
+
+Using Live Preview
+
+Navigate to your Contentful space, browse the content and find the Homepage CMSPage.
+
+Open the page and click on the Live preview button. A new overlay structure will appear with the page data on the left
+and the preview window on the right.
+
+Click on the green i on the top right corner of the page and confirm that:
+Inspector Mode is on - this means that all of the components on the page will have an outline around them and you
+can click on the corresponding Edit button to quickly jump to the properties of that particular component
+Live Updated is on - this means that the changes will be visible as soon as you make them on the component
+
+Hover one of the product carousels and click the Edit button that shows above them, the component properties will be
+shown on the left side of the Live Preview window. This is the Inspector Mode feature of the Live Preview.
+
+In the products field, rearrange the positions of the produtcts, swap the first and the second products by dragging one in
+front of the other and observe the instant change that occurs on the preview page. This is the Live updates functionality
+of the Live Preview.
+
+If you wish, you can click Publish and publish the changes that you’ve created so that they are visible when visiting the
+page directly at https://localhost:4200/powertools-spa/en/USD/
