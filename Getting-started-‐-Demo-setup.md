@@ -32,7 +32,7 @@ If you already have an instance of SAP Commerce Cloud deployed in SAP CCV2 cloud
 additional HTTP response headers in order to let Contentful host the store website in an iframe when using the Live
 Preview functionality.
 
-**Setting up additional HTTP response headers in order to use Live Preview**
+#### Setting up additional HTTP response headers in order to use Live Preview
 You can find the required headers in the official Contentful Live Preview setup guide:
 
 [Contentful - Live Preview Setup](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/#:~:text=preview%20SDK.-,Setup,-To%20set%20up)
@@ -61,7 +61,7 @@ endpoint, please follow the official SAP documentation in order to achieve this:
 
 [SAP Commerce Cloud in the Public Cloud - Assigning an HTTP Response Header Set to an Endpoint](https://help.sap.com/docs/SAP_COMMERCE_CLOUD_PUBLIC_CLOUD/0fa6bcf4736c46f78c248512391eb467/1af7f528f1864e17b8d256704556b5d4.html?q=headers)
 
-**Verifying the installation of SAP Commerce Cloud 2211**
+### Verifying the installation of SAP Commerce Cloud 2211
 After you install your SAP Commerce Cloud 2211 instance, make sure to have access to the following resources:
 
 1. SAP Commerce Backoffice
@@ -70,26 +70,59 @@ After you install your SAP Commerce Cloud 2211 instance, make sure to have acces
   b. For CCV2 instances, you can find the Backoffice endpoint at **Environments > [environment] > Public**
 **Endpoints > Backoffice**
 
+**IMAGE TO BE ADDED**
 
 2. powertools-spa website within the WCMS > Website section of the Backoffice:
 
-### SAP Composable Storefront Setup
-Note: For the purposes of this demo, we are using the Powertools SPA store which is a B2B store and in order to enable
-additional functionality such as adding products to cart and creating orders, additional configuration is needed, but for
-now the scope is narrowed down to a homepage and faq page experience and in order to keep the flow simple we will
-keep the default configuration from the SAP Composable Storefront installation documentation. Later, expanded versions
-of this guide will tackle the rest of the functionalities of this B2B store.
+**IMAGE TO BE ADDED**
+
+## SAP Composable Storefront Setup
+**Note**: _For the purposes of this demo, we are using the Powertools SPA store which is a B2B store and in order to enable_
+_additional functionality such as adding products to cart and creating orders, additional configuration is needed, but for_
+_now the scope is narrowed down to a homepage and faq page experience and in order to keep the flow simple we will_
+_keep the default configuration from the SAP Composable Storefront installation documentation. Later, expanded versions_
+_of this guide will tackle the rest of the functionalities of this B2B store._
+
 Installing a Composable Storefront Angular application should be done by following the official SAP documentation:
-Building the Composable Storefront From Libraries
+
+[Building the Composable Storefront From Libraries](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html)
+
 After installing the libraries and running the application you should be greeted with the ability to access two SAP B2C
-stores: electronics-spa and apparel-uk-spa .
+stores: `electronics-spa` and `apparel-uk-spa`.
+
+**IMAGE TO BE ADDED**
+
+**IMAGE TO BE ADDED**
 
 In order to gain access to the Powertools SPA store, that we will be using for the integration demo, you have to edit the
-src/app/spartacus/spartacus-configuration.module.ts file and change the existing context configuration:
+`src/app/spartacus/spartacus-configuration.module.ts` file and change the existing context configuration:
+
+```
+provideConfig(<SiteContextConfig>{ 
+  context: { 
+    urlParameters: ['baseSite', 'language', 'currency'], 
+    baseSite: ['electronics-spa','apparel-uk-spa'], 
+    currency: ['USD', 'GBP']
+  }
+})
+```
 
 to the following:
 
+```
+provideConfig(<SiteContextConfig>{
+  context: {
+    urlParameters: ['baseSite', 'language', 'currency'],
+    baseSite: ['powertools-spa'],
+    currency: ['USD', 'EUR'],
+    language: ['en', 'de'],
+  },
+})
+```
+
 And after the application reload, you will be able to access the Powertools SPA store.
+
+<<IMAGE>>
 
 Additionally, you should edit package.json file’s start script to make sure that the app starts in ssl mode:
 "start": "ng serve --ssl"
