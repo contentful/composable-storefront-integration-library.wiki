@@ -363,11 +363,13 @@ Within the script itself you will have to configure the required properties:\
 3. App Installaion ID (APPINSTALLATION) should remain as provided, since every Marketplace App provides their own
 unique ID on the app installation info page
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 08 31 PM](https://github.com/user-attachments/assets/47b17854-907e-47c1-98ea-fec35022045e)
+
+Flex Fields App ID available at **Apps > Installed Apps > Flex Fields > About**
 
 After executing the script you will be seeing three rules configured for the FlexFields app.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 10 11 PM](https://github.com/user-attachments/assets/8033c46c-5626-4734-9c8d-c2096d190632)
 
 **Note**: _After import of the FlexFields rules you might have to go into FlexFields Configuration and click Save and reload_
 _the Contentful web app in order to update the UI components properly and activate the rules._
@@ -375,7 +377,7 @@ _the Contentful web app in order to update the UI components properly and activa
 After you import the rules, creating a CMSPage with template ContentPage1Template will now hide all the page sections
 that are not used by that specific template.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 10 43 PM](https://github.com/user-attachments/assets/bb771c49-0872-45cd-afd8-e0a1d22f45d5)
 
 ### Check content localization
 Demo data that we have provided has two locales: en for English and de for German language. After the import, you
@@ -386,18 +388,18 @@ additional locale in the Web UI:
 
 2. On the right side you should be seeing `Locales list` and the button `Edit locales list`
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 12 00 PM](https://github.com/user-attachments/assets/f4636808-2308-454f-813e-884ac202d8e3)
 
 Flex Fields App ID available at
 Apps > Installed Apps > FlexFields > About
 
 3. After clicking the button you should be able to add the German language locale to the list
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 12 47 PM](https://github.com/user-attachments/assets/d2b9f39b-fc09-4081-80ae-6d9cbdeaa818)
 
 4. You should now see the input fields for all the fields that have a German localization
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 13 17 PM](https://github.com/user-attachments/assets/4aea1abd-6b7a-4530-b4bc-ac8a8bd82007)
 
 ### Content preview platform for the Live Preview
 Once we set up the integration between Composable Storefront and Contentful you will be able to access Live Preview
@@ -410,7 +412,7 @@ Follow the official documentation [Set up content preview](https://www.contentfu
 And then you should be seeing an Open Live Preview button for the platform you’ve created. This will become useful
 after the integration code is copied and installed in the next chapter.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 13 57 PM](https://github.com/user-attachments/assets/0515fdfb-dc72-45f3-87f6-6b83e8399595)
 
 ## Contentful and Composable Storefront Integration code
 In the repository we provided you will find the Composable Storefront Angular code that will be used to connect the
@@ -512,48 +514,48 @@ successfully.
 #### Updating Content Model
 We will be updating the footer paragraph that contains copyright information by updating the year:
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 15 00 PM](https://github.com/user-attachments/assets/790858fa-d43b-4a0c-b61b-138c578f2bb1)
 
 Navigate to your Contentful space, browse the content and find the Notice Text Paragraph component.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 15 22 PM](https://github.com/user-attachments/assets/b9e5f438-58f1-40ad-b0e1-d34d8660f39d)
 
 Edit the component’s Content field, change the year from 2024 to 2025 and hit Publish changes.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 15 52 PM](https://github.com/user-attachments/assets/aaf2f789-2e35-4211-9026-ae14af9d72bf)
 
 Return to the store page and hit refresh and the new copyright text should be there.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 16 21 PM](https://github.com/user-attachments/assets/68e59a75-df1d-4c66-8d67-b32222fa53a3)
 
 ### Using Live Preview
 
 Navigate to your Contentful space, browse the content and find the Homepage CMSPage.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 16 52 PM](https://github.com/user-attachments/assets/95658127-68d1-49ed-88b8-f1803d470629)
 
 Open the page and click on the Live preview button. A new overlay structure will appear with the page data on the left
 and the preview window on the right.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 17 23 PM](https://github.com/user-attachments/assets/4c8242e9-a9da-4c13-905d-2fdfb189729a)
 
 Click on the green i on the top right corner of the page and confirm that:
 * Inspector Mode is on - this means that all of the components on the page will have an outline around them and you
 can click on the corresponding Edit button to quickly jump to the properties of that particular component
 * Live Updated is on - this means that the changes will be visible as soon as you make them on the component
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 17 58 PM](https://github.com/user-attachments/assets/3b34f3dc-6f21-4d9f-88e3-5e50f2f2dc18)
 
 Hover one of the product carousels and click the Edit button that shows above them, the component properties will be
 shown on the left side of the Live Preview window. This is the Inspector Mode feature of the Live Preview.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 18 29 PM](https://github.com/user-attachments/assets/76192bab-a521-4356-8bb9-d4ec3a83c787)
 
 In the products field, rearrange the positions of the produtcts, swap the first and the second products by dragging one in
 front of the other and observe the instant change that occurs on the preview page. This is the Live updates functionality
 of the Live Preview.
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 12 18 58 PM](https://github.com/user-attachments/assets/bac10e53-cae8-42fc-b81f-0908c0ca9c12)
 
 If you wish, you can click Publish and publish the changes that you’ve created so that they are visible when visiting the
 page directly at `https://localhost:4200/powertools-spa/en/USD/`
