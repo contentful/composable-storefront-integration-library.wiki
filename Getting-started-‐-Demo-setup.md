@@ -363,37 +363,56 @@ Within the script itself you will have to configure the required properties:\
 3. App Installaion ID (APPINSTALLATION) should remain as provided, since every Marketplace App provides their own
 unique ID on the app installation info page
 
+**IMAGE TO BE ADDED**
+
 After executing the script you will be seeing three rules configured for the FlexFields app.
 
-Note: After import of the FlexFields rules you might have to go into FlexFields Configuration and click Save and reload
-the Contentful web app in order to update the UI components properly and activate the rules.
+**IMAGE TO BE ADDED**
+
+**Note**: _After import of the FlexFields rules you might have to go into FlexFields Configuration and click Save and reload_
+_the Contentful web app in order to update the UI components properly and activate the rules._
+
 After you import the rules, creating a CMSPage with template ContentPage1Template will now hide all the page sections
 that are not used by that specific template.
 
-Check content localization
+**IMAGE TO BE ADDED**
+
+### Check content localization
 Demo data that we have provided has two locales: en for English and de for German language. After the import, you
 should be able to set up localized versions of content, but in order to see these options you will have to check the
 additional locale in the Web UI:
-1. Open the Homepage CMSPage content
-2. On the right side you should be seeing Locales list and the button Edit locales list
+
+1. Open the `Homepage` `CMSPage` content
+
+2. On the right side you should be seeing `Locales list` and the button `Edit locales list`
+
+**IMAGE TO BE ADDED**
 
 Flex Fields App ID available at
 Apps > Installed Apps > FlexFields > About
 
 3. After clicking the button you should be able to add the German language locale to the list
 
+**IMAGE TO BE ADDED**
+
 4. You should now see the input fields for all the fields that have a German localization
 
-Content preview platform for the Live Preview
+**IMAGE TO BE ADDED**
+
+### Content preview platform for the Live Preview
 Once we set up the integration between Composable Storefront and Contentful you will be able to access Live Preview
 functionality directly from the Contentfull app, but you will have to set up the Content Preview settings.
-Follow the official documentation Set up content preview and set up the live preview URL as follows:
-Content types: CMS Page
-Preview URL: https://localhost:4200/powertools-spa/{locale}/USD/{entry.fields.slug}?preview=true
+Follow the official documentation [Set up content preview](https://www.contentful.com/developers/docs/tutorials/preview/content-preview/) and set up the live preview URL as follows:
+
+* Content types: `CMS Page`
+* Preview URL: `https://localhost:4200/powertools-spa/{locale}/USD/{entry.fields.slug}?preview=true`
+
 And then you should be seeing an Open Live Preview button for the platform you’ve created. This will become useful
 after the integration code is copied and installed in the next chapter.
 
-Contentful and Composable Storefront Integration code
+**IMAGE TO BE ADDED**
+
+## Contentful and Composable Storefront Integration code
 In the repository we provided you will find the Composable Storefront Angular code that will be used to connect the
 Composable Storefront + Commerce Cloud to our Contentful instance.
 The code that we provided should have the following structure:
