@@ -526,7 +526,7 @@ Return to the store page and hit refresh and the new copyright text should be th
 
 **IMAGE TO BE ADDED**
 
-#### Using Live Preview
+### Using Live Preview
 
 Navigate to your Contentful space, browse the content and find the Homepage CMSPage.
 
