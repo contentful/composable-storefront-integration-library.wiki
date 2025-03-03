@@ -41,22 +41,22 @@ Refer to the official SAP documentation on how to add HTTP Response header sets:
 
 [SAP Commerce Cloud in the Public Cloud - Creating an HTTP Response Header Set](https://help.sap.com/docs/SAP_COMMERCE_CLOUD_PUBLIC_CLOUD/0fa6bcf4736c46f78c248512391eb467/8d01a3a3c24c4971b5d8f5954ebae714.html?q=headers)
 
-At the time of writing, headers that need to be set up under Security > HTTP Response Header Sets in order for Live
+At the time of writing, headers that need to be set up under **Security > HTTP Response Header Sets** in order for Live
 Preview to work are the following:
 
-* Header Name: `Content-Security-Policy`
-* Header Value: `frame-ancestors 'self' https://app.contentful.com`
-* Apply Condition: `ALWAYS`
-* Apply Action: `SET`
+* **Header Name**: `Content-Security-Policy`
+* **Header Value**: `frame-ancestors 'self' https://app.contentful.com`
+* **Apply Condition**: `ALWAYS`
+* **Apply Action**: `SET`
 
 and:
 
-* Header Name: `X-Frame-Options`
-* Header Value:
-* Apply Condition: `ALWAYS`
-* Apply Action: `UNSET`
+* **Header Name**: `X-Frame-Options`
+* **Header Value**:
+* **Apply Condition**: `ALWAYS`
+* **Apply Action**: `UNSET`
 
-After you create a set containing these headers, you will have to assign the newly created set to the JS Storefront
+After you create a set containing these headers, you will have to assign the newly created set to the **JS Storefront**
 endpoint, please follow the official SAP documentation in order to achieve this:
 
 [SAP Commerce Cloud in the Public Cloud - Assigning an HTTP Response Header Set to an Endpoint](https://help.sap.com/docs/SAP_COMMERCE_CLOUD_PUBLIC_CLOUD/0fa6bcf4736c46f78c248512391eb467/1af7f528f1864e17b8d256704556b5d4.html?q=headers)
@@ -65,13 +65,15 @@ endpoint, please follow the official SAP documentation in order to achieve this:
 After you install your SAP Commerce Cloud 2211 instance, make sure to have access to the following resources:
 
 1. SAP Commerce Backoffice
-  a. For local instances, you can access the Backoffice at https://localhost:9002/backoffice/
-  b. For CCV2 instances, you can find the Backoffice endpoint at Environments > [environment] > Public
-Endpoints > Backoffice
+  
+  a. For local instances, you can access the Backoffice at `https://localhost:9002/backoffice/`
+  b. For CCV2 instances, you can find the Backoffice endpoint at **Environments > [environment] > Public**
+**Endpoints > Backoffice**
+
 
 2. powertools-spa website within the WCMS > Website section of the Backoffice:
 
-SAP Composable Storefront Setup
+### SAP Composable Storefront Setup
 Note: For the purposes of this demo, we are using the Powertools SPA store which is a B2B store and in order to enable
 additional functionality such as adding products to cart and creating orders, additional configuration is needed, but for
 now the scope is narrowed down to a homepage and faq page experience and in order to keep the flow simple we will
