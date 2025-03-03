@@ -141,7 +141,7 @@ code and the integration already in place.
 
 2. Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file
 
-3. Edit the `src/app/contentful/root/config/default-contentful-config.ts` and add the required configuration (see [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
+3. Edit the `src/app/contentful/root/config/default-contentful-config.ts` and add the required configuration (as defined in [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
    *   Space Id
    *   Access Token
    *   Preview Token
@@ -195,21 +195,21 @@ be `en`\
 `powertools-demo-data-import` folder. The folder should have the following structure:
 
 ```
-1 powertools-demo-data-import/
-2 ├─ import-data/
-3 │ ├─ images.ctfassets.net/
-4 │ │ ├─ .../
-5 │ │ ├─ .../
-6 │ │ ├─ .../
-7 │ ├─ import-data.json
-8 ├─ import-config.json
-9 ├─ README.md
+ 1  powertools-demo-data-import/
+ 2  ├─ import-data/
+ 3  │ ├─ images.ctfassets.net/
+ 4  │ │ ├─ .../
+ 5  │ │ ├─ .../
+ 6  │ │ ├─ .../
+ 7  │ ├─ import-data.json
+ 8  ├─ import-config.json
+ 9  ├─ README.md
 ```
 
 Configure the `import-config.json` file by adding your:/
     a. Space ID 
     b. Environment ID ('master' will be used if left empty)
-    c. Content Management API key (see [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
+    c. Content Management API key (as defined in [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
 
 3. Open the `powertools-demo-data-import` folder in your terminal
 
@@ -221,123 +221,145 @@ contentful library and authenticate
 
 You should expect the following output:
 ```
- 1 ┌──────────────────────────────────────────────────┐
- 2 │ The following entities are going to be imported: │
- 3 ├────────────────────────────────┬─────────────────┤
- 4 │ Content Types                  │       16        │
- 5 ├────────────────────────────────┼─────────────────┤
- 6 │ Tags                           │        2        │
- 7 ├────────────────────────────────┼─────────────────┤
- 8 │ Editor Interfaces              │       16        │  
- 9 ├────────────────────────────────┼─────────────────┤
-10 │ Entries                        │       99        │
-11 ├────────────────────────────────┼─────────────────┤
-12 │ Assets                         │       41        │
-13 ├────────────────────────────────┼─────────────────┤
-14 │ Locales                        │        2        │
-15 ├────────────────────────────────┼─────────────────┤
-16 │ Webhooks                       │        0        │
-17 └────────────────────────────────┴─────────────────┘
-18 ✔ Validating content-file
-19 ✔ Initialize client (1s)
-20 ✔ Checking if destination space already has any content and retrieving it (2s)
-21 ✔ Apply transformations to source data (1s)
-22 ✔ Push content to destination space
-23 ✔ Connecting to space (1s)
-24 ✔ Importing Locales (1s)
-25 ✔ Importing Content Types (3s)
-26 ✔ Publishing Content Types (7s)
-27 ✔ Importing Tags (1s)
-28 ✔ Importing Editor Interfaces (4s)
-29 ↓ Uploading Assets [skipped]
-30 ✔ Importing Assets (160s)
-31 ✔ Publishing Assets (13s)
-32 ✔ Archiving Assets (1s)
-33 ✔ Importing Content Entries (15s)
-34 ✔ Publishing Content Entries (35s)
-35 ✔ Archiving Entries (0s)
-36 ✔ Creating Web Hooks (0s)
-37 Finished importing all data
-38 ┌────────────────────────┐
-39 │ Imported entities      │
-40 ├───────────────────┬────┤
-41 │ Locales           │  2 │
-42 ├───────────────────┼────┤
-43 │ Content Types     │ 16 │
-44 ├───────────────────┼────┤
-45 │ Tags              │  2 │
-46 ├───────────────────┼────┤
-47 │ Editor Interfaces │ 16 │
-48 ├───────────────────┼────┤
-49 │ Assets            │ 41 │
-50 ├───────────────────┼────┤
-51 │ Published Assets  │ 41 │
-52 ├───────────────────┼────┤
-53 │ Archived Assets   │  0 │
-54 ├───────────────────┼────┤
-55 │ Entries           │ 99 │
-56 ├───────────────────┼────┤
-57 │ Published Entries │ 99 │
-58 ├───────────────────┼────┤
-59 │ Archived Entries  │  0 │
-60 ├───────────────────┼────┤
-61 │ Webhooks          │  0 │
-62 └───────────────────┴────┘
-63 The import took 4 minutes (236s)
+ 1  ┌──────────────────────────────────────────────────┐
+ 2  │ The following entities are going to be imported: │
+ 3  ├────────────────────────────────┬─────────────────┤
+ 4  │ Content Types                  │       16        │
+ 5  ├────────────────────────────────┼─────────────────┤
+ 6  │ Tags                           │        2        │
+ 7  ├────────────────────────────────┼─────────────────┤
+ 8  │ Editor Interfaces              │       16        │  
+ 9  ├────────────────────────────────┼─────────────────┤
+10  │ Entries                        │       99        │
+11  ├────────────────────────────────┼─────────────────┤
+12  │ Assets                         │       41        │
+13  ├────────────────────────────────┼─────────────────┤
+14  │ Locales                        │        2        │
+15  ├────────────────────────────────┼─────────────────┤
+16  │ Webhooks                       │        0        │
+17  └────────────────────────────────┴─────────────────┘
+18  ✔ Validating content-file
+19  ✔ Initialize client (1s)
+20  ✔ Checking if destination space already has any content and retrieving it (2s)
+21  ✔ Apply transformations to source data (1s)
+22  ✔ Push content to destination space
+23  ✔ Connecting to space (1s)
+24  ✔ Importing Locales (1s)
+25  ✔ Importing Content Types (3s)
+26  ✔ Publishing Content Types (7s)
+27  ✔ Importing Tags (1s)
+28  ✔ Importing Editor Interfaces (4s)
+29  ↓ Uploading Assets [skipped]
+30  ✔ Importing Assets (160s)
+31  ✔ Publishing Assets (13s)
+32  ✔ Archiving Assets (1s)
+33  ✔ Importing Content Entries (15s)
+34  ✔ Publishing Content Entries (35s)
+35  ✔ Archiving Entries (0s)
+36  ✔ Creating Web Hooks (0s)
+37  Finished importing all data
+38  ┌────────────────────────┐
+39  │ Imported entities      │
+40  ├───────────────────┬────┤
+41  │ Locales           │  2 │
+42  ├───────────────────┼────┤
+43  │ Content Types     │ 16 │
+44  ├───────────────────┼────┤
+45  │ Tags              │  2 │
+46  ├───────────────────┼────┤
+47  │ Editor Interfaces │ 16 │
+48  ├───────────────────┼────┤
+49  │ Assets            │ 41 │
+50  ├───────────────────┼────┤
+51  │ Published Assets  │ 41 │
+52  ├───────────────────┼────┤
+53  │ Archived Assets   │  0 │
+54  ├───────────────────┼────┤
+55  │ Entries           │ 99 │
+56  ├───────────────────┼────┤
+57  │ Published Entries │ 99 │
+58  ├───────────────────┼────┤
+59  │ Archived Entries  │  0 │
+60  ├───────────────────┼────┤
+61  │ Webhooks          │  0 │
+62  └───────────────────┴────┘
+63  The import took 4 minutes (236s)
 64
-65 The import was successful.
+65  The import was successful.
 ```
 After refreshing your Contentful page, you should see the imported Content Model and Content:
 
-Marketplace App - Contentful Connector for SAP Commerce Cloud
+**IMAGE TO BE ADDED**
+
+### Marketplace App - Contentful Connector for SAP Commerce Cloud
 In order to choose the products that we want displayed in the carousel component on the homepage, we need an official
 SAP Commerce Cloud connector which will make it easier to browse and select the products from our Commerce Cloud
 2211 instance.
 
+**IMAGE TO BE ADDED**
+
 Without installing the app, in the Best Selling Products carousel component, you should be seeing something similar to
 this:
 
-On your Contentful web page go to the Apps > Marketplace, then find and install the Contentful Connector for SAP
+**IMAGE TO BE ADDED**
+
+On your Contentful web page go to the **Apps > Marketplace**, then find and install the Contentful Connector for SAP
 Commerce Cloud app.
 
-In order to install, you will have to:
-Provide API endpoint
-For CCV2 Commerce instances, it can be found in the CCV2 panel under
-Environments > [environment] > Public Endpoints > API
-For locally installed Commerce instance, you can use the following value:
-https://localhost:9002
+**IMAGE TO BE ADDED**
 
-Select the proper fields to connect:
-Product Carousel > Products
+In order to install, you will have to:
+* Provide API endpoint
+** For CCV2 Commerce instances, it can be found in the CCV2 panel under\
+**Environments > [environment] > Public Endpoints > API**
+** For locally installed Commerce instance, you can use the following value:
+`https://localhost:9002`
+** Select the proper fields to connect:\
+**Product Carousel > Products**
+
 After installing the app, you should be able to add new products to the Product Carousel component.
+
+**IMAGE TO BE ADDED**
 
 You should be seeing Select Products button and after clicking it, you should see all the products for the selected store
 available for selection.
 
-Note: The app is using the URLs to find the data in the Commerce Cloud instance. We have provided data that relies on
-the local installation of Cloud Commerce but if you’re providing a CCV2 instance data, or it runs on a different port in your
-local system, the imported url links might not match your environment, thus you would have to reimport the products to
-get the app to show product name and picture in the Contentful UI. The imported links should still work in the component
-itself because the product id data is what is being parsed and that should match the powertools-spa initialization data.
+**IMAGE TO BE ADDED**
 
-Marketplace App - Flex Fields
+**Note**: _The app is using the URLs to find the data in the Commerce Cloud instance. We have provided data that relies on_
+_the local installation of Cloud Commerce but if you’re providing a CCV2 instance data, or it runs on a different port in your_
+_local system, the imported url links might not match your environment, thus you would have to reimport the products to_
+_get the app to show product name and picture in the Contentful UI. The imported links should still work in the component_
+_itself because the product id data is what is being parsed and that should match the powertools-spa initialization data._
+
+### Marketplace App - Flex Fields
 Another marketplace app that will be useful to us is Flex Fields.
+
 This app will enable us to conditionally show what page sections are available during page creation. You can read more
 about this in the Content Architecture documentation.
 
+**IMAGE TO BE ADDED**
+
 Before the installation (and, more importantly, configuration) of the Flex Fields, when you are creating or viewing a
-CMSPage entry, you will have all page sections available regardless of the template the page is based upon. This can get
+`CMSPage` entry, you will have all page sections available regardless of the template the page is based upon. This can get
 quite chaotic in time with more templates and different section naming schemes, this is why we will import FlexFields
 rules in order to show only the needed page sections.
-Note: During the installation of the FlexFields app you might have to add a random rule in order for the app to let you
-proceed with the installation, you can delete the rule as soon as the installation is confirmed.
+
+**Note**: _During the installation of the FlexFields app you might have to add a random rule in order for the app to let you_
+_proceed with the installation, you can delete the rule as soon as the installation is confirmed._
+
+**IMAGE TO BE ADDED**
 
 In order to import the prepared rules for FlexFields, you should execute the script that we have provided with the Demo
-Sample Data, in the folder flexfields-demo-data-import .
-Within the script itself you will have to configure the required properties:
+Sample Data, in the folder `flexfields-demo-data-import`.
+
+Within the script itself you will have to configure the required properties:\
+(as defined in [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
+
 1. Space ID (SPACEID)
-2. Content Management API Token (CMATOKEN) (as described in
-Getting started - Demo setup | Setting up the Contentful Access Tokens )
+
+2. Content Management API Token (CMATOKEN)
+
 3. App Installaion ID (APPINSTALLATION) should remain as provided, since every Marketplace App provides their own
 unique ID on the app installation info page
 
