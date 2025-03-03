@@ -65,9 +65,10 @@ endpoint, please follow the official SAP documentation in order to achieve this:
 After you install your SAP Commerce Cloud 2211 instance, make sure to have access to the following resources:
 
 1. SAP Commerce Backoffice
-  
-  a. For local instances, you can access the Backoffice at `https://localhost:9002/backoffice/`
-  b. For CCV2 instances, you can find the Backoffice endpoint at **Environments > [environment] > Public**
+
+    a. For local instances, you can access the Backoffice at `https://localhost:9002/backoffice/`
+
+    b. For CCV2 instances, you can find the Backoffice endpoint at **Environments > [environment] > Public**
 **Endpoints > Backoffice**
 
 **IMAGE TO BE ADDED**
@@ -122,82 +123,78 @@ provideConfig(<SiteContextConfig>{
 
 And after the application reload, you will be able to access the Powertools SPA store.
 
-<<IMAGE>>
+**IMAGE TO BE ADDED**
 
 Additionally, you should edit package.json file’s start script to make sure that the app starts in ssl mode:
-"start": "ng serve --ssl"
+
+`"start": "ng serve --ssl"`
+
 Now, your Powertools SPA store should be available at:
-https://localhost:4200/powertools-spa/en/USD/
-Using the example code provided in the repository
+
+`https://localhost:4200/powertools-spa/en/USD/`
+
+#### Using the example code provided in the repository
 If you wish to get to the demo functionality as quickly as possible, we have prepared a demo repository with the sample
 code and the integration already in place.
-1. Checkout the code in contentful-spartacus-demo-app folder
-1 provideConfig(<SiteContextConfig>{
-2 context: {
-3 urlParameters: ['baseSite', 'language', 'currency'],
-4 baseSite: ['electronics-spa','apparel-uk-spa'],
-5 currency: ['USD', 'GBP',]},
-6 })
 
-1 provideConfig(<SiteContextConfig>{
-2 context: {
-3 urlParameters: ['baseSite', 'language', 'currency'],
-4 baseSite: ['powertools-spa'],
-5 currency: ['USD', 'EUR'],
-6 language: ['en', 'de'],},
-7 })
+1. Checkout the code in the [composable-storefront-integration-example](https://github.com/contentful/composable-storefront-integration-example) repository
 
-2. Place your SAP RBSC key in the .npmrc file
-3. Edit the src/app/contentful/root/config/default-contentful-config.ts and add the required configuration
-a. Space Id
-b. Access Token
-(described in Getting started - Demo setup | Setting up the Contentful Access Tokens )
-c. Preview Token
-(described in Getting started - Demo setup | Setting up the Contentful Access Tokens )
-4. Make sure that src/app/spartacus/spartacus-configuration.module.ts has baseUrl property that points to the API of
+2. Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file
+
+3. Edit the `src/app/contentful/root/config/default-contentful-config.ts` and add the required configuration (see [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
+   *   Space Id
+   *   Access Token
+   *   Preview Token
+
+4. Make sure that `src/app/spartacus/spartacus-configuration.module.ts` has `baseUrl` property that points to the API of
 your instance of Commerce Cloud.
-5. Run npm install
-6. Run npm start
+
+5. Run `npm install`
+
+6. Run `npm start`
+
 If you’ve gone through the Contentful setup as described in the rest of this guide, the Powertools store that reflects the
 Contentful Content Model and Content should be available at
-https://localhost:4200/powertools-spa/en/USD/
-Contentful Setup
+
+`https://localhost:4200/powertools-spa/en/USD/`
+
+## Contentful Setup
 You will also need a Contentful Space for importing the content data we prepared for this demo. Simply by signing up
 with Contentful you will receive a single Space and access to everything that you need in order to get started.
+
 For additional info we recommend the official docs:
-https://www.contentful.com/help/getting-started/contentful-101/
+
+[https://www.contentful.com/help/getting-started/contentful-101/](https://www.contentful.com/help/getting-started/contentful-101/)
+
+**IMAGE TO BE ADDED**
 
 In order to set up Contentful for use with this demo, you will have to set up a couple of access tokens, import content
-model and content that we have prepared, install a couple of Contentful Marketplace Apps, set up the localization options
-and the content preview platform for the Live Preview.
-Setting up the Contentful Access Tokens
+model and content that we have prepared, install a couple of [Contentful Marketplace Apps](https://www.contentful.com/help/apps/), set up the localization options and the content preview platform for the Live Preview.
+
+### Setting up the Contentful Access Tokens
+
 In order to successfully import the data that we have prepared and later connect to the Composable Storefront
-application, you will have to create the following tokens as described in the official documentation Authentication :
-Content Management API key. This key will be used during the data import.
-Content Delivery API and Content Preview API tokens. These tokens will be used in the Composable Storefront
+application, you will have to create the following tokens as described in the official documentation [https://www.contentful.com/developers/docs/references/authentication/](Authentication):
+
+[Content Management API](https://www.contentful.com/developers/docs/references/content-management-api/) key. This key will be used during the data import.
+
+[Content Delivery API](https://www.contentful.com/developers/docs/references/content-delivery-api/) and [Content Preview API](https://www.contentful.com/developers/docs/references/content-preview-api/) tokens. These tokens will be used in the Composable Storefront
 application in order to fetch the content and during the Live Preview to fetch the edited content.
-Integration Demo Data Import
+
+### Integration Demo Data Import
 We have provided a set of data that has been exported from an existing Integration Demo space.
 
 In order to import data:
-1. Set up the Space localization to en
-Default localization for a new Space is usually en-US , but for the data that we are importing we specifically need it to
-be en
-Check the official docs on how to change the localization of the space: Manage locales | Contentful
-2. Extract the provided import files on your local machine and navigate to the
-powertools-demo-data-import folder. The folder should have the following structure:
 
-Configure the import-config.json file by adding your:
-a. Space ID
-b. Environment ID ('master' will be used if left empty)
-c. Content Management API key (as described in
-Getting started - Demo setup | Setting up the Contentful Access Tokens )
-3. Open the powertools-demo-data-import folder in your terminal
-4. Follow the instructions from the Importing and exporting content with the Contentful CLI in order to install
-contentful library and authenticate
-5. Execute the following import command:
-contentful space import --config import-config.json
-You should expect the following output:
+1. Set up the Space localization to `en`\
+    Default localization for a new Space is usually en-US , but for the data that we are importing we specifically need it to
+be `en`\
+    Check the official docs on how to change the localization of the space: Manage locales | Contentful
+
+2. Extract the provided import files on your local machine and navigate to the
+`powertools-demo-data-import` folder. The folder should have the following structure:
+
+```
 1 powertools-demo-data-import/
 2 ├─ import-data/
 3 │ ├─ images.ctfassets.net/
@@ -207,23 +204,39 @@ You should expect the following output:
 7 │ ├─ import-data.json
 8 ├─ import-config.json
 9 ├─ README.md
+```
 
-1 ┌──────────────────────────────────────────────────┐
-2 │ The following entities are going to be imported: │
-3 ├────────────────────────────────┬─────────────────┤
-4 │ Content Types │ 16 │
-5 ├────────────────────────────────┼─────────────────┤
-6 │ Tags │ 2 │
-7 ├────────────────────────────────┼─────────────────┤
-8 │ Editor Interfaces │ 16 │
-9 ├────────────────────────────────┼─────────────────┤
-10 │ Entries │ 99 │
+Configure the `import-config.json` file by adding your:/
+    a. Space ID 
+    b. Environment ID ('master' will be used if left empty)
+    c. Content Management API key (see [Contentul Learning - Managing Content with Code](https://training.contentful.com/courses/managing-content-with-code))
+
+3. Open the `powertools-demo-data-import` folder in your terminal
+
+4. Follow the instructions from the [Importing and exporting content with the Contentful CLI](https://www.contentful.com/developers/docs/tutorials/cli/import-and-export/) in order to install
+contentful library and authenticate
+
+5. Execute the following import command:\
+`contentful space import --config import-config.json`
+
+You should expect the following output:
+```
+ 1 ┌──────────────────────────────────────────────────┐
+ 2 │ The following entities are going to be imported: │
+ 3 ├────────────────────────────────┬─────────────────┤
+ 4 │ Content Types                  │       16        │
+ 5 ├────────────────────────────────┼─────────────────┤
+ 6 │ Tags                           │        2        │
+ 7 ├────────────────────────────────┼─────────────────┤
+ 8 │ Editor Interfaces              │       16        │  
+ 9 ├────────────────────────────────┼─────────────────┤
+10 │ Entries                        │       99        │
 11 ├────────────────────────────────┼─────────────────┤
-12 │ Assets │ 41 │
+12 │ Assets                         │       41        │
 13 ├────────────────────────────────┼─────────────────┤
-14 │ Locales │ 2 │
+14 │ Locales                        │        2        │
 15 ├────────────────────────────────┼─────────────────┤
-16 │ Webhooks │ 0 │
+16 │ Webhooks                       │        0        │
 17 └────────────────────────────────┴─────────────────┘
 18 ✔ Validating content-file
 19 ✔ Initialize client (1s)
@@ -232,8 +245,6 @@ You should expect the following output:
 22 ✔ Push content to destination space
 23 ✔ Connecting to space (1s)
 24 ✔ Importing Locales (1s)
-
-After refreshing your Contentful page, you should see the imported Content Model and Content:
 25 ✔ Importing Content Types (3s)
 26 ✔ Publishing Content Types (7s)
 27 ✔ Importing Tags (1s)
@@ -248,33 +259,35 @@ After refreshing your Contentful page, you should see the imported Content Model
 36 ✔ Creating Web Hooks (0s)
 37 Finished importing all data
 38 ┌────────────────────────┐
-39 │ Imported entities │
+39 │ Imported entities      │
 40 ├───────────────────┬────┤
-41 │ Locales │ 2 │
+41 │ Locales           │  2 │
 42 ├───────────────────┼────┤
-43 │ Content Types │ 16 │
+43 │ Content Types     │ 16 │
 44 ├───────────────────┼────┤
-45 │ Tags │ 2 │
+45 │ Tags              │  2 │
 46 ├───────────────────┼────┤
 47 │ Editor Interfaces │ 16 │
 48 ├───────────────────┼────┤
-49 │ Assets │ 41 │
+49 │ Assets            │ 41 │
 50 ├───────────────────┼────┤
-51 │ Published Assets │ 41 │
+51 │ Published Assets  │ 41 │
 52 ├───────────────────┼────┤
-53 │ Archived Assets │ 0 │
+53 │ Archived Assets   │  0 │
 54 ├───────────────────┼────┤
-55 │ Entries │ 99 │
+55 │ Entries           │ 99 │
 56 ├───────────────────┼────┤
 57 │ Published Entries │ 99 │
 58 ├───────────────────┼────┤
-59 │ Archived Entries │ 0 │
+59 │ Archived Entries  │  0 │
 60 ├───────────────────┼────┤
-61 │ Webhooks │ 0 │
+61 │ Webhooks          │  0 │
 62 └───────────────────┴────┘
 63 The import took 4 minutes (236s)
 64
 65 The import was successful.
+```
+After refreshing your Contentful page, you should see the imported Content Model and Content:
 
 Marketplace App - Contentful Connector for SAP Commerce Cloud
 In order to choose the products that we want displayed in the carousel component on the homepage, we need an official
