@@ -10,26 +10,6 @@ The assumption is that you will be starting with none of the required tools and 
 already have an SAP Commerce or a Contentful instance set up, feel free to skip some steps as long as you can verify
 that what you have matches the expected output for that particular section.
 
-**Table of contents:**
-SAP Commerce Cloud Setup
-Installing a local copy of Commerce Cloud 2211
-Using an existing instance of Commerce Cloud 2211 in CCV2
-Setting up additional HTTP response headers in order to use Live Preview
-Verifying the installation of SAP Commerce Cloud 2211
-SAP Composable Storefront Setup
-Using the example code provided in the repository
-Contentful Setup
-Setting up the Contentful Access Tokens
-Integration Demo Data Import
-Marketplace App - Contentful Connector for SAP Commerce Cloud
-Marketplace App - Flex Fields
-Check content localization
-Content preview platform for the Live Preview
-Contentful and Composable Storefront Integration code
-Verifying Demo Setup outcome
-Updating Content Model
-Using Live Preview
-
 Before we begin the specifics of the integration between Contentful and Composable storefront, we would like to get to a
 state where we have both of those products installed, configured and working independently.
 
@@ -57,13 +37,14 @@ Preview functionality.
 You can find the required headers in the official Contentful Live Preview setup guide:
 [Contentful - Live Preview Setup](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/#:~:text=preview%20SDK.-,Setup,-To%20set%20up)
 Refer to the official SAP documentation on how to add HTTP Response header sets:
-SAP Commerce Cloud in the Public Cloud - Creating an HTTP Response Header Set
+[SAP Commerce Cloud in the Public Cloud - Creating an HTTP Response Header Set](https://help.sap.com/docs/SAP_COMMERCE_CLOUD_PUBLIC_CLOUD/0fa6bcf4736c46f78c248512391eb467/8d01a3a3c24c4971b5d8f5954ebae714.html?q=headers)
+
 At the time of writing, headers that need to be set up under Security > HTTP Response Header Sets in order for Live
 Preview to work are the following:
-Header Name: Content-Security-Policy
-Header Value: frame-ancestors 'self' https://app.contentful.com
-Apply Condition: ALWAYS
-Apply Action: SET
+* Header Name: `Content-Security-Policy`
+* Header Value: `frame-ancestors 'self' https://app.contentful.com`
+* Apply Condition: `ALWAYS`
+* Apply Action: `SET`
 and:
 Header Name: X-Frame-Options
 Header Value:
