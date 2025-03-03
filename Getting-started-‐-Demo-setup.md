@@ -71,11 +71,11 @@ After you install your SAP Commerce Cloud 2211 instance, make sure to have acces
     b. For CCV2 instances, you can find the Backoffice endpoint at **Environments > [environment] > Public**
 **Endpoints > Backoffice**
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 11 54 20 AM](https://github.com/user-attachments/assets/b773c74d-cd91-4e6e-a5c6-be2636d49ba3)
 
 2. powertools-spa website within the WCMS > Website section of the Backoffice:
 
-**IMAGE TO BE ADDED**
+![Screenshot 2025-03-03 at 11 55 59 AM](https://github.com/user-attachments/assets/067cbc30-0a30-4c2b-a2b9-2117b6dcb87e)
 
 ## SAP Composable Storefront Setup
 **Note**: _For the purposes of this demo, we are using the Powertools SPA store which is a B2B store and in order to enable_
