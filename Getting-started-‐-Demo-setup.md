@@ -166,7 +166,7 @@ Now, your Powertools SPA store should be available at:
 If you wish to get to the demo functionality as quickly as possible, we have prepared a demo repository with the sample  
 code and the integration already in place.
 
-1.  Checkout the code in `contentful-spartacus-demo-app` folder
+1.  Checkout the code in [`composable-storefront-integration-example`](https://github.com/contentful/composable-storefront-integration-example) repository
 2.  Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file
 3.  Edit the `src/app/contentful/root/config/default-contentful-config.ts` and add the required configuration  
     a. Space Id  
