@@ -1,5 +1,3 @@
-# Extending the Demo
-
 ## Creating a new component with custom fields
 
 This guide will walk you through creating a new component with custom fields
