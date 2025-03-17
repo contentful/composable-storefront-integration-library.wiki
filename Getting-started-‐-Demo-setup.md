@@ -1,5 +1,3 @@
-# Getting started - Demo setup
-
 The goal of this section is to show you how to set up your environment and copy the integration code in order to try out  
 the Contentful and Composable Storefront Powertools Store demo. Each step will:
 
