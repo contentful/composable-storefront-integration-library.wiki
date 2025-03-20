@@ -168,14 +168,15 @@ code and the integration already in place.
 
 1.  Checkout the code in [`composable-storefront-integration-example`](https://github.com/contentful/composable-storefront-integration-example) repository
 2.  Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file
-3.  Edit the `src/app/contentful/root/config/default-contentful-config.ts` and add the required configuration  
-    a. Space Id  
-    b. Access Token  
+3.  Edit the `src/environments/environment.local.ts` file and add the required configuration  
+    a. `contentful/spaceId` - The Space Id of your Contentful instance where your CMS data is stored 
+    b. `contentful/accessToken` - Access Token  
     (described in [Setting up the Contentful Access Tokens](#setting-up-the-contentful-access-tokens) )  
-    c. Preview Token  
+    c. `contentful/previewAccessToken` - Preview Token  
     (described in [Setting up the Contentful Access Tokens](#setting-up-the-contentful-access-tokens) )
-4.  Make sure that `src/app/spartacus/spartacus-configuration.module.ts` has `baseUrl` property that points to the API of  
-    your instance of Commerce Cloud.
+    d. `baseUrl` - Your SAP Commerce base URL property that points to the API of your instance of Commerce Cloud.
+    (usually `https://localhost:9002` for local instances but for CCV2 instances can be found at **Environments > \[environment\] > Public**  
+    **Endpoints > API**)
 5.  Run `npm install`
 6.  Run `npm start`  
     If you’ve gone through the Contentful setup as described in the rest of this guide, the Powertools store that reflects the  
