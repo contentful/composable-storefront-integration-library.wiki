@@ -478,7 +478,7 @@ Composable Storefront + Commerce Cloud to our Contentful instance.
 The code that we provided should have the following structure:
 
 ```bash
-contentful/
+composable-storefront-integration-library/
 ├── assets
 │   └── translations
 │       ├── de
@@ -509,16 +509,11 @@ contentful/
 │   │       ├── contentful-cms-page-normalizer.spec.ts
 │   │       └── contentful-cms-page-normalizer.ts
 │   └── contentful-cms.module.ts
-├── contentful.module.ts
 ├── core
-│   ├── contentful-core.module.ts
-│   ├── content-types.ts
 │   ├── decorators
 │   │   ├── contentful-component-decorator.spec.ts
 │   │   ├── contentful-component-decorator.ts
 │   │   └── index.ts
-│   ├── helpers.ts
-│   ├── public_api.ts
 │   ├── services
 │   │   ├── contentful-angular.service.spec.ts
 │   │   ├── contentful-angular.service.ts
@@ -527,16 +522,38 @@ contentful/
 │   │   ├── contentful-restrictions.service.spec.ts
 │   │   ├── contentful-restrictions.service.ts
 │   │   └── contentful.service.ts
+│   ├── content-types.ts
+│   ├── contentful-core.module.ts
+│   ├── helpers.ts
+│   ├── public_api.ts
 │   ├── type-guards.spec.ts
 │   └── type-guards.ts
-└── root
-    ├── config
-    │   ├── contentful-config.ts
-    │   └── default-contentful-config.ts
-    ├── contentful-root.module.ts
-    ├── feature-name.ts
-    ├── index.ts
-    └── public_api.ts
+├── import-export
+│   ├── flexfields-demo-data-export
+│   │   └── ...
+│   ├── flexfields-demo-data-import
+│   │   └── ...
+│   ├── powertools-demo-data-export
+│   │   └── ...
+│   └── powertools-demo-data-import
+│       └── ...
+├── root
+│   ├── config
+│   │   ├── contentful-config.ts
+│   │   └── default-contentful-config.ts
+│   ├── contentful-root.module.ts
+│   ├── feature-name.ts
+│   ├── index.ts
+│   └── public_api.ts
+├── contentful.module.ts
+├── LICENSE.txt
+├── ng-package.json
+├── NOTICE.txt
+├── package.json
+├── public_api.ts
+├── README.md
+├── tsconfig.eslint.json
+└── tsconfig.json
 ```
 
 In order to integrate Composable Storefront and Contentful you will need to:
@@ -544,13 +561,21 @@ In order to integrate Composable Storefront and Contentful you will need to:
 1.  Install the contentful libraries within your Composable Storefront Angular app  
     `npm install contentful @contentful/live-preview`
     
-2.  Copy the `contentful` folder from the provided codebase to the `src/app` folder within your Composable Storefront  
+2.  Create a `contentful` folder in the `src/app` folder within your Composable Storefront  
     Angular app
     
-3.  Copy the `spartacus/features/contentful/contentful-cms-feature.module.ts` module file to the  
-    `src/app/spartacus/features/contentful/` folder within your Composable Storefront Angular app
+3.  Copy the following contents from `composable-storefront-integration-library` to the `src/app/contentful` folder in your app
+    - `assets` directory
+    - `cms` directory
+    - `core` directory
+    - `root` directory
+    - contentful.module.ts file
     
-4.  Add the `ContentfulCMSFeatureModule` to the imports array of the src/app/spartacus/features/spartacus-  
+4.  Create a `contentful` folder in the `src/app/spartacus/features` folder in your app
+    
+5.  Copy the `contentful-cms-feature.module.ts` file from `composable-storefront-integration-library` to the `src/app/spartacus/features/contentful` folder in your app
+    
+6.  Add the `ContentfulCMSFeatureModule` to the imports array of the src/app/spartacus/features/spartacus-  
     features.module.ts:
     
     ```js
@@ -563,25 +588,17 @@ In order to integrate Composable Storefront and Contentful you will need to:
       imports: [
         AuthModule.forRoot(),
         // .. other imports
-        ProductVariantsFeatureModule,
-        ProductImageZoomFeatureModule,
         ContentfulCMSFeatureModule,
       ],
       providers: [provideFeatureToggles({
-        "showDeliveryOptionsTranslation": true,
-        //... other feature toggles
+        //... feature toggles
       })]
     })
     export class SpartacusFeaturesModule { }
      	
     ```
     
-5.  Provide the correct configuration in the `src/app/spartacus/spartacus-configuration.module.ts` file.
-    
-    - Fill in `YOUR_SPACE_ID`, `YOUR_ACCESS_TOKEN`, `YOUR_PREVIEW_ACCESS_ID` and `YOUR_ENVIRONMENT`  
-        **Note:** *You should’ve created accessToken and previewToken (Content Delivery and Content Preview) during the Contentful setup, as described in [Setting up the Contentful Access Tokens](#setting-up-the-contentful-access-tokens)*
-    - Add the slug map  
-        In Composable Storefront, pages with dynamic paths (e.g., Order Details pages) include a page ID in the URL. To fetch the correct page from Contentful, a slug map is used to match the dynamic page paths to their corresponding slugs. You can extend the slug mapping configuration by adding custom mappings for your own dynamic pages. This allows you to correctly fetch pages from Contentful that follow a unique URL pattern.
+7.  Provide the following configuration in the `src/app/spartacus/spartacus-configuration.module.ts` file.
     
     ```js
     provideConfig(<ContentfulConfig>{
@@ -610,15 +627,21 @@ In order to integrate Composable Storefront and Contentful you will need to:
     }),
     ```
     
-6.  Run the app using  
+    - Fill in `YOUR_SPACE_ID`, `YOUR_ACCESS_TOKEN`, `YOUR_PREVIEW_ACCESS_ID` and `YOUR_ENVIRONMENT`  
+        **Note:** *You should’ve created accessToken and previewToken (Content Delivery and Content Preview) during the Contentful setup, as described in [Setting up the Contentful Access Tokens](#setting-up-the-contentful-access-tokens)*
+    - Observe the slug map  
+        In Composable Storefront, pages with dynamic paths (e.g., Order Details pages) include a page ID in the URL. To fetch the correct page from Contentful, a slug map is used to match the dynamic page paths to their corresponding slugs. You can extend the slug mapping configuration by adding custom mappings for your own dynamic pages. This allows you to correctly fetch pages from Contentful that follow a unique URL pattern.
+    
+8.  Edit the following `tsconfig.json` file settings to enable compatibility referencing between Angular 19 based Composable Storefront and Contentful JavaScript libraries: 
+    - Change `compilerOptions/isolatedModules` to `false` 
+    - Change `compilerOptions/moduleResolution` to `node` 
+    - Add `compilerOptions/resolveJsonModule` and set it to `true` 
+    
+9.  Run the app using  
     `npm start`
     
-7.  Verify that you still see the Powertools Homepage at:  
+10.  Verify that you still see the Powertools Homepage at:  
     `https://localhost:4200/powertools-spa/en/USD/`
-    
-8.  Only the homepage and faq/help page should be accessible with this demo, other pages and shop functionality should  
-    follow soon as the demo gets expanded
-    
 
 ## Verifying Demo Setup outcome
 
