@@ -169,7 +169,7 @@ code and the integration already in place.
 _Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript library (see the dedicated Composable Storefront Setup for Angular 19 section for more details)._
 
 1.  Checkout the code in [`composable-storefront-integration-example`](https://github.com/contentful/composable-storefront-integration-example) repository
-2.  Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file
+2.  Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file instead of the `${SAP_RBSC_TOKEN}` string
 3.  Edit the `src/environments/environment.local.ts` file and add the required configuration  
     a. `contentful/spaceId` - The Space Id of your Contentful instance where your CMS data is stored  
     b. `contentful/accessToken` - Access Token  
@@ -183,6 +183,8 @@ _Note: Sample code has been created and updated to work with 2211.37.0 version o
     If you’ve gone through the Contentful setup as described in the rest of this guide, the Powertools store that reflects the  
     Contentful Content Model and Content should be available at  
     `https://localhost:4200/powertools-spa/en/USD/`
+
+_Note: Depending on your browser settings, you might get a `Your connection is not private` warning window, this is due to Composable Storefront application running locally in SSL mode but not having the proper certificates set up. Accept the risks and proceed to localhost to see your storefront._
 
 ## Contentful Setup
 
