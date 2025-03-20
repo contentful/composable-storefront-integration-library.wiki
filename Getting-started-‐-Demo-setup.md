@@ -249,19 +249,20 @@ In order to import data:
     be `en`  
     Check the official docs on how to change the localization of the space: [Manage locales](https://www.contentful.com/help/localization/manage-locales/)
     
-2.  Extract the provided import files on your local machine and navigate to the  
-    `powertools-demo-data-import` folder. The folder should have the following structure:
+2.  Locate the the provided import files in the repository by navigating to the  
+    `import-export/powertools-demo-data-import` folder. The folder should have the following structure:
     
     ```bash
-    powertools-demo-data-import/
-    ├─ import-data/
-    │  ├─ images.ctfassets.net/
-    │  │  ├─ .../
-    │  │  ├─ .../
-    │  │  ├─ .../
-    │  ├─ import-data.json
-    ├─ import-config.json
-    ├─ README.md
+    import-export/
+    ├─ powertools-demo-data-import/
+    │  ├─ import-data/
+    │  │  ├─ images.ctfassets.net/
+    │  │  │  ├─ .../
+    │  │  │  ├─ .../
+    │  │  │  ├─ .../
+    │  │  ├─ import-data.json
+    │  ├─ import-config.json
+    │  ├─ README.md
     ```
     
     Configure the `import-config.json` file by adding your:
