@@ -82,7 +82,7 @@ After you install your SAP Commerce Cloud 2211 instance, make sure to have acces
 
 ## SAP Composable Storefront Setup
 
-_Note: The following guide has been created with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries (see the dedicated Composable Storefront Setup for Angular 19 section for more details). 
+_Note: The following guide has been created with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries. 
 If you wish to use a newer version of Composable Storefront have in mind that some compatibility issues might occur._
 
 Installing a Composable Storefront Angular application should be done by following the official SAP documentation, but before you proceed with official documentation have in mind that we will be using the Powertools SPA store which is a B2B store and in order to enable additional functionality such as adding products to cart, creating orders, order approval etc. additional configuration is needed. 
@@ -191,14 +191,14 @@ Additionally, you should edit `package.json` file’s `start` script to make sur
 After restarting the app, your Powertools SPA store should be available at:  
 `https://localhost:4200/powertools-spa/en/USD/`
 
-_Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries (see the dedicated Composable Storefront Setup for Angular 19 section for more details)._
+_Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries. If you wish to use a newer version of Composable Storefront have in mind that some compatibility issues might occur._
 
 ### Using the example code provided in the repository
 
 If you wish to get to the demo functionality as quickly as possible, we have prepared a demo repository with the sample  
 code and the integration already in place.
 
-_Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript library (see the dedicated Composable Storefront Setup for Angular 19 section for more details)._
+_Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript library._
 
 1.  Checkout the code in [`composable-storefront-integration-example`](https://github.com/contentful/composable-storefront-integration-example) repository
 2.  Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file instead of the `${SAP_RBSC_TOKEN}` string
@@ -471,6 +471,8 @@ after the integration code is copied and installed in the next chapter.
 ![Screenshot 2025-02-02 at 21 44 27](https://github.com/user-attachments/assets/7c71f0dc-9fae-4b64-990a-28f80e41fc8d)
 
 ## Contentful and Composable Storefront Integration code
+
+_Note: The following library structure has been tested with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries. If you wish to use a newer version of Composable Storefront have in mind that some compatibility issues might occur._
 
 In the repository we provided you will find the Composable Storefront Angular code that will be used to connect the  
 Composable Storefront + Commerce Cloud to our Contentful instance.
