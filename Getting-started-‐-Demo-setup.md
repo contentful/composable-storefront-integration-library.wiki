@@ -175,8 +175,7 @@ code and the integration already in place.
     c. `contentful/previewAccessToken` - Preview Token  
     (described in [Setting up the Contentful Access Tokens](#setting-up-the-contentful-access-tokens) )  
     d. `baseUrl` - Your SAP Commerce base URL property that points to the API of your instance of Commerce Cloud.
-    (usually `https://localhost:9002` for local instances but for CCV2 instances can be found at **Environments > \[environment\] > Public**  
-    **Endpoints > API**)
+    (usually `https://localhost:9002` for local instances but for CCV2 instances can be found at **Environments > \[environment\] > Public Endpoints > API**)
 5.  Run `npm install`
 6.  Run `npm start`  
     If you’ve gone through the Contentful setup as described in the rest of this guide, the Powertools store that reflects the  
