@@ -600,7 +600,10 @@ In order to integrate Composable Storefront and Contentful you will need to:
      	
     ```
     
-7.  Provide the following configuration in the `src/app/spartacus/spartacus-configuration.module.ts` file.
+7.  Import `ContentfulConfig` and add the following configuration to the `providers` array in the `src/app/spartacus/spartacus-configuration.module.ts` file.
+    ```js
+    import { ContentfulConfig } from '../contentful/root/config/contentful-config';
+    ```
     
     ```js
     provideConfig(<ContentfulConfig>{
