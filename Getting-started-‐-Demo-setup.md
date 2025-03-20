@@ -9,12 +9,12 @@ The assumption is that you will be starting with none of the required tools and 
 already have an SAP Commerce or a Contentful instance set up, feel free to skip some steps as long as you can verify  
 that what you have matches the expected output for that particular section.
 
-Before we begin the specifics of the integration between Contentful and Composable storefront, we would like to get to a state where we have both of those products installed, configured and working independently.
+Before we dive into the specifics of the integration between Contentful and Composable storefront, we would like to get to a state where we have both of those products installed, configured and working independently.
 
 ## SAP Commerce Cloud Setup
 
 Since we will be using SAP Composable Storefront and one of the SAP’s default storefronts for product information  
-(Powertools Store), we need to have an SAP Commerce setup and initialize it with proper data.
+(Powertools Store), we need to have an SAP Commerce instance set-up and initialize it with proper data.
 
 We can do this in two ways:
 
