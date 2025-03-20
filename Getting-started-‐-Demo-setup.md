@@ -415,10 +415,9 @@ proceed with the installation, you can delete the rule as soon as the installati
 
 ![Screenshot 2025-01-30 at 13 23 26](https://github.com/user-attachments/assets/ffa24727-1590-45d4-a825-9e9d9a7ea0b6)
 
-In order to import the prepared rules for FlexFields, you should execute the script that we have provided with the Demo  
-Sample Data, in the folder `flexfields-demo-data-import`.
+In order to import the prepared rules for FlexFields, you should execute the script that we have provided within the `import-export` folder, in the subfolder `flexfields-demo-data-import`.
 
-Within the script itself you will have to configure the required properties:
+Within the `import-script.sh` you will have to configure the required properties:
 
 1.  Space ID (SPACEID)
 2.  Content Management API Token (CMATOKEN) (as described in [Setting up the Contentful Access Tokens](#setting-up-the-contentful-access-tokens))
@@ -426,8 +425,9 @@ Within the script itself you will have to configure the required properties:
     unique ID on the app installation info page  
     ![Screenshot 2025-02-03 at 15 50 32](https://github.com/user-attachments/assets/7104088d-e317-4efa-83a0-b05daf246a55)
 
-After executing the script you will be seeing three rules configured for the FlexFields app.  
-![Screenshot 2025-01-30 at 13 36 45](https://github.com/user-attachments/assets/e7a7ed96-a7a0-400f-97a5-faa09aa86479)
+After executing the script you will be seeing 20 rules configured for the FlexFields app.  
+
+![Screenshot 2025-03-20 at 15 35 51](https://github.com/user-attachments/assets/eaef43bc-273e-4703-be7d-2fc8056c7e26)
 
 **Note:** *After import of the FlexFields rules you might have to go into FlexFields Configuration and click Save and reload  
 the Contentful web app in order to update the UI components properly and activate the rules.*
