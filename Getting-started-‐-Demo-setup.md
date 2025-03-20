@@ -166,6 +166,8 @@ Now, your Powertools SPA store should be available at:
 If you wish to get to the demo functionality as quickly as possible, we have prepared a demo repository with the sample  
 code and the integration already in place.
 
+_Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript library (see the dedicated Composable Storefront Setup for Angular 19 section for more details)._
+
 1.  Checkout the code in [`composable-storefront-integration-example`](https://github.com/contentful/composable-storefront-integration-example) repository
 2.  Place your [SAP RBSC key](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US#installing-composable-storefront-libraries-from-the-repository-based-shipment-channel) in the `.npmrc` file
 3.  Edit the `src/environments/environment.local.ts` file and add the required configuration  
