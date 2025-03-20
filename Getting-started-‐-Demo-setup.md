@@ -82,13 +82,67 @@ After you install your SAP Commerce Cloud 2211 instance, make sure to have acces
 
 ## SAP Composable Storefront Setup
 
-**Note:** *For the purposes of this demo, we are using the Powertools SPA store which is a B2B store and in order to enable  
-additional functionality such as adding products to cart and creating orders, additional configuration is needed, but for  
-now the scope is narrowed down to a homepage and faq page experience and in order to keep the flow simple we will  
-keep the default configuration from the SAP Composable Storefront installation documentation. Later, expanded versions  
-of this guide will tackle the rest of the functionalities of this B2B store.*
+_Note: The following guide has been created with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries (see the dedicated Composable Storefront Setup for Angular 19 section for more details). 
+If you wish to use a newer version of Composable Storefront have in mind that some compatibility issues might occur._
 
-Installing a Composable Storefront Angular application should be done by following the official SAP documentation:
+Installing a Composable Storefront Angular application should be done by following the official SAP documentation, but before you proceed with official documentation have in mind that we will be using the Powertools SPA store which is a B2B store and in order to enable additional functionality such as adding products to cart, creating orders, order approval etc. additional configuration is needed. 
+
+When installing Composable Storefront via `ng add @spartacus/schematics@~2211.xx.x` command, please refer to the following list of features that needs to be checked/unchecked in order for the demo to work properly:
+  
+  Selected default features and modules during initialization:
+  
+  - ✅ Assisted Services Module
+  - ✅ ASM Customer 360
+  - ✅ Import/Export
+  - ✅ Saved Cart
+  - ✅ Quick Order
+  - ⛔️ Customer Data Cloud Integration - B2C
+  - ⛔️ Customer Data Cloud Integration - B2B
+  - ⛔️ Customer Data Platform Integration
+  - ⛔️ Context-Driven Services Integration
+  - ✅ Checkout base
+  - ✅ Checkout B2B (b2b feature, requires Base Checkout)
+  - ✅ Checkout Scheduled Replenishment (b2b feature, requires Base and B2B Checkout)
+  - ✅ Cart
+  - ✅ WishList
+  - ✅ Order
+  - ⛔️ Digital Payments Integration
+  - ⛔️ EPD Visualization Integration
+  - ⛔️ Open Payment Framework Checkout Integration
+  - ✅ Organization - Administration (b2b feature)
+  - ✅ Organization - User Registration (b2b feature)
+  - ✅ Organization - Unit Order (b2b feature)
+  - ✅ Organization - Order Approval (b2b feature)
+  - ✅ Organization - Account Summary (b2b feature, requires Organization - Administration)
+  - ⛔️ Product - Bulk Pricing (b2b feature)
+  - ✅ Product - Variants
+  - ⛔️ Product Multi-Dimensional - Selector
+  - ⛔️ Product Multi-Dimensional - PLP price range
+  - ✅ Product - Image Zoom
+  - ⛔️ Product - Future Stock
+  - ⛔️ Product Configurator - Variant Configurator
+  - ⛔️ Product Configurator - Textfield Configurator
+  - ⛔️ Product Configurator - CPQ Configurator (b2b feature)
+  - ⛔️ PDF Invoices
+  - ⛔️ Qualtrics
+  - ⛔️ Requested Delivery Date
+  - ⛔️ Estimated Delivery Date
+  - ⛔️ S/4HANA Order Management (b2b feature)
+  - ⛔️ CPQ Quote Integration (b2b feature)
+  - ⛔️ S/4HANA Service integration (b2b feature)
+  - ⛔️ SAP Order Management Foundation Integration
+  - ⛔️ SmartEdit
+  - ✅ Store Finder
+  - ✅ Tracking - Personalization
+  - ⛔️ Segment Reference
+  - ⛔️ Tracking - Tag Management System - Google Tag Manager
+  - ⛔️ Tracking - Tag Management System - Adobe Experience Platform Launch
+  - ⛔️ Omnichannel Promotion Pricing Service (OPPS) Integration
+  - ✅ User - Account
+  - ✅ User - Profile
+  - ✅ Quote
+  - ✅ Customer Ticketing
+  - ⛔️ Pickup in Store
 
 [Building the Composable Storefront From Libraries](https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/cfcf687ce2544bba9799aa6c8314ecd0/5de67850bd8d487181fef9c9ba59a31d.html?locale=en-US&version=2211)
 
@@ -97,7 +151,11 @@ stores: `electronics-spa` and `apparel-uk-spa`.
 
 ![Screenshot 2025-01-30 at 09 49 28](https://github.com/user-attachments/assets/77776f51-9e33-4d81-8392-69a8e3fc6174)
 
+Electronics SPA store should be available at `http://localhost:4200/electronics-spa/en/GBP/`
+
 ![Screenshot 2025-01-30 at 09 49 50](https://github.com/user-attachments/assets/a92dcfbf-9a8a-49e4-a034-9c9e77cb2b89)
+
+Apparel SPA store should be available at `http://localhost:4200/apparel-uk-spa/en/GBP/`
 
 In order to gain access to the Powertools SPA store, that we will be using for the integration demo, you have to edit the  
 `src/app/spartacus/spartacus-configuration.module.ts` file and change the existing context configuration:
@@ -123,43 +181,17 @@ provideConfig(<SiteContextConfig>{
 })
 ```
 
-In the current version of Composable Storefront, the "my-account" translations are not automatically provided in the  
-default setup. This may be a temporary issue, but you can manually fix it by modifying the i18n configuration.
-
-```js
-provideDefaultConfig(<I18nConfig>{
-  i18n: {
-    resources: translations,
-    chunks: translationChunksConfig,
-    fallbackLang: 'en',
-  },
-}),
-```
-
-to the following:
-
-```js
-provideDefaultConfig(<I18nConfig>{
-  i18n: {
-    resources: translations,
-    chunks: {
-      ...translationChunksConfig,
-      myAccount: ['closeAccount', 'updatePasswordForm', 'updateProfileForm', 'consentManagementForm', 'myCoupons', 'notificationPreference', 'myInterests'],
-    },
-    fallbackLang: 'en',
-  },
-}),
-```
-
-And after the application reload, you will be able to access the Powertools SPA store.
+Now, Powertools SPA store should be available at `http://localhost:4200/powertools-spa/en/USD/`.
 
 ![Screenshot 2025-01-30 at 10 04 30](https://github.com/user-attachments/assets/0dfbd0fa-35c2-447a-bdc3-89f982e0d7ac)
 
 Additionally, you should edit `package.json` file’s `start` script to make sure that the app starts in ssl mode:  
 `"start": "ng serve --ssl"`
 
-Now, your Powertools SPA store should be available at:  
+After restarting the app, your Powertools SPA store should be available at:  
 `https://localhost:4200/powertools-spa/en/USD/`
+
+_Note: Sample code has been created and updated to work with 2211.37.0 version of Composable Storefront and has a couple of fixes in place to enable compatibility with Contentful JavaScript libraries (see the dedicated Composable Storefront Setup for Angular 19 section for more details)._
 
 ### Using the example code provided in the repository
 
