@@ -547,6 +547,7 @@ composable-storefront-integration-library/
 │   ├── feature-name.ts
 │   ├── index.ts
 │   └── public_api.ts
+├── contentful-cms-feature.module.ts
 ├── contentful.module.ts
 ├── LICENSE.txt
 ├── ng-package.json
