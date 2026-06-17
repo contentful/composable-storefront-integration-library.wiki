@@ -1,13 +1,11 @@
 This guide will walk you through the steps for adding the Contentful SAP Composable Storefront Library to an existing SAP Composable Storefront application. 
 
-**This guide assumes that you already have a Contentful account and have configured a space using the provided impex files.**
+**This guide assumes that you already have access to instances of SAP Commerce Cloud and SAP Composable Storefront, and a Contentful space that has been configured using the provided impex files.**
 
-_Note: The following library structure has been tested with Composable Storefront v2211.43.0 and Contentful live-preview v4.6.52. While this library should work with Composable Storefront v2211.36 - v2211.43, Contentful has not tested it against each version and some does not guarantee its compatibility with versions for which Contentful has not published a release._
+_Note: The following library structure has been tested with Composable Storefront v2211.43 and v221121.1 - v2211.7._
 
-In the repository we provided you will find the Composable Storefront Angular code that will be used to connect the  
-Composable Storefront + Commerce Cloud to our Contentful instance.
-
-The code that we provided should have the following structure:
+### Repository Structure
+The code repository should have the following structure:
 
 ```bash
 composable-storefront-integration-library/
@@ -77,6 +75,9 @@ composable-storefront-integration-library/
 │   ├── feature-name.ts
 │   ├── index.ts
 │   └── public_api.ts
+├── schematics
+|   ├── add-contentful
+|   └── collection.json
 ├── contentful-cms-feature.module.ts
 ├── contentful.module.ts
 ├── LICENSE.txt
@@ -85,53 +86,66 @@ composable-storefront-integration-library/
 ├── package.json
 ├── public_api.ts
 ├── README.md
+├── renovate.json
 ├── tsconfig.eslint.json
 └── tsconfig.json
 ```
 
-In order to integrate Composable Storefront and Contentful you will need to:
+### Integrating Composable Storefront and Contentful
 
 1.  Install the contentful libraries within your Composable Storefront Angular app  
     `npm install contentful @contentful/live-preview`
     
-2.  Create a `contentful` folder in the `src/app` folder within your Composable Storefront  
-    Angular app
-    
-3.  Copy the following contents from `composable-storefront-integration-library` to the `src/app/contentful` folder in your app
+2.  In the `src/app` folder within your Composable Storefront application, create a `contentful` folder and place copies of the following items from `composable-storefront-integration-library` within it.
+
     - `assets` directory
     - `cms` directory
     - `core` directory
     - `root` directory
-    - contentful.module.ts file
+    - `contentful.module.ts` file
+
+3.  Create a `contentful` folder in the `src/app/spartacus/features` folder in your app and place a copy of the `contentful-cms-feature.module.ts` file from `composable-storefront-integration-library` within it.
     
-4.  Create a `contentful` folder in the `src/app/spartacus/features` folder in your app
-    
-5.  Copy the `contentful-cms-feature.module.ts` file from `composable-storefront-integration-library` to the `src/app/spartacus/features/contentful` folder in your app
-    
-6.  Add the `ContentfulCMSFeatureModule` to the imports array of the src/app/spartacus/features/spartacus-  
-    features.module.ts:
-    
+4.  In the `src/app/spartacus/features/spartacus-features.module.ts` file, add the following imports and update the module configuration as shown below.
     ```js
     import { NgModule } from '@angular/core';
     // ... other imports
-    import { ContentfulCMSFeatureModule } from './features/contentful/contentful-cms-feature.module';
-    
+    import { ContentfulCmsModule } from '../../../contentful/cms/contentful-cms.module';
+    import { ContentfulCoreModule } from '../../../contentful/core/contentful-core.module';
+    import { contentfulTranslationChunksConfig, contentfulTranslations } from '../../../contentful/assets/translations/translations';
+    import { CONTENTFUL_FEATURE, ContentfulRootModule } from '../../../contentful/root';
+    ```
+    ```
     @NgModule({
       declarations: [],
       imports: [
         AuthModule.forRoot(),
         // .. other imports
-        ContentfulCMSFeatureModule,
+        ContentfulRootModule, 
+        ContentfulCmsModule,
+        ContentfulCoreModule,
       ],
-      providers: [provideFeatureToggles({
-        //... feature toggles
-      })]
+      providers: [
+        provideConfig(<CmsConfig>{
+          featureModules: {
+            [CONTENTFUL_FEATURE]: {
+              module: () => import('../../../contentful/contentful.module').then((m) => m.ContentfulModule),
+            },
+          },
+          cmsComponents: {}, // custom components
+        }),
+        provideConfig(<I18nConfig>{
+          i18n: {
+            resources: contentfulTranslations,
+            chunks: contentfulTranslationChunksConfig,
+          },
+        }),
+      ],
     })
-    export class SpartacusFeaturesModule { }
-     	
+    export class SpartacusFeaturesModule { } 	
     ```
-    
-7.  Import `ContentfulConfig` and add the following configuration to the `providers` array in the `src/app/spartacus/spartacus-configuration.module.ts` file.
+
+7.  In the `src/app/spartacus/spartacus-configuration.module.ts` file, import `ContentfulConfig` and add the following configuration to the `providers` array .
     ```js
     import { ContentfulConfig } from '../contentful/root/config/contentful-config';
     ```
@@ -168,10 +182,9 @@ In order to integrate Composable Storefront and Contentful you will need to:
     - Observe the slug map  
         In Composable Storefront, pages with dynamic paths (e.g., Order Details pages) include a page ID in the URL. To fetch the correct page from Contentful, a slug map is used to match the dynamic page paths to their corresponding slugs. You can extend the slug mapping configuration by adding custom mappings for your own dynamic pages. This allows you to correctly fetch pages from Contentful that follow a unique URL pattern.
     
-8.  Edit the following `tsconfig.json` file settings to enable compatibility referencing between Angular 19 based Composable Storefront and Contentful JavaScript libraries: 
-    - Change `compilerOptions/isolatedModules` to `false` 
-    - Change `compilerOptions/moduleResolution` to `node` 
-    - Add `compilerOptions/resolveJsonModule` and set it to `true` 
+8.  Edit the following `tsconfig.json` file settings to enable module compatibility between Angular 21 and the Contentful JavaScript libraries: 
+    - Set `compilerOptions/isolatedModules` to `false` 
+    - Set `compilerOptions/moduleResolution` to `bundler` 
     
 9.  Run the app using  
     `npm start`
