@@ -2,10 +2,9 @@ This guide will walk you through the steps for adding the Contentful SAP Composa
 
 **This guide assumes that you already have access to instances of SAP Commerce Cloud and SAP Composable Storefront, and a Contentful space that has been configured using the provided impex files.**
 
-_Note: The following library structure has been tested with Composable Storefront v2211.43 and v221121.1 - v2211.7._
-
 ### Repository Structure
-The code repository should have the following structure:
+
+_Note: The following library structure has been tested with Composable Storefront v2211.43 and v221121.1 - v2211.7._
 
 ```bash
 composable-storefront-integration-library/
